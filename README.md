@@ -48,6 +48,9 @@ Algumas escolhas que não são óbvias pelo código:
 | HTML5 | Estrutura semântica das páginas |
 | CSS3 | Tokens de design, grid próprio e componentes, sem framework |
 | JavaScript (módulos ES) | Filtros, busca, ordenação, favoritos, carrossel |
+| GSAP (ScrollTrigger, SplitText, Flip) | Revelações no scroll, títulos por letra, filtros animados |
+| Lenis | Scroll suave sincronizado com o GSAP |
+| View Transitions | Transição entre páginas, sem tela branca |
 | Vite | Servidor de desenvolvimento e build multipágina |
 | sharp | Geração das imagens em AVIF e WebP (`npm run images`) |
 | GitHub Actions | Build e deploy no GitHub Pages |

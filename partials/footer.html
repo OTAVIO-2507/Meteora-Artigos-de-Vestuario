@@ -30,6 +30,58 @@
       <p class="footer__wordmark" aria-hidden="true">Meteora</p>
       <div class="wrap footer__base">
         <p>© 2025 · Desenvolvido por Otávio Oliveira</p>
+        <p data-relogio>São Paulo</p>
         <p>Projeto Meteora artigos de moda</p>
       </div>
     </footer>
+
+    <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+      <div class="sacola__painel">
+        <div class="sacola__topo">
+          <h2 id="sacola-titulo" class="sacola__titulo">Sacola <span class="serif" data-sacola-qtd>(0)</span></h2>
+          <button class="sacola__fechar" type="button" data-fechar aria-label="Fechar sacola"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
+        </div>
+        <div class="sacola__frete" data-frete>
+          <p class="meta" data-frete-texto>Frete grátis acima de R$ 200</p>
+          <div class="sacola__barra" aria-hidden="true"><span data-frete-barra></span></div>
+        </div>
+        <ul class="sacola__lista" role="list" data-sacola-lista></ul>
+        <div class="sacola__vazia" data-sacola-vazia>
+          <p class="sacola__vazia-titulo">Nada por <span class="serif destaque">aqui</span> ainda</p>
+          <p class="lead">Sua sacola está vazia. O Drop 07 está esperando por você.</p>
+          <a class="btn" href="novidades.html">Ver novidades <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="sacola__resumo" data-sacola-resumo>
+          <form class="sacola__cupom" data-cupom-form>
+            <label class="sr-only" for="cupom-campo">Cupom de desconto</label>
+            <input class="campo-texto" id="cupom-campo" name="cupom" placeholder="Cupom de desconto" autocomplete="off">
+            <button class="link" type="submit">Aplicar</button>
+          </form>
+          <p class="meta sacola__aviso" data-cupom-aviso role="status" aria-live="polite"></p>
+          <dl class="sacola__totais">
+            <div><dt>Subtotal</dt><dd data-subtotal>R$ 0,00</dd></div>
+            <div data-linha-desconto hidden><dt>Desconto <span data-cupom-nome></span></dt><dd data-desconto>– R$ 0,00</dd></div>
+            <div><dt>Frete</dt><dd data-frete-valor>R$ 19,90</dd></div>
+            <div class="sacola__total"><dt>Total</dt><dd data-total>R$ 0,00</dd></div>
+          </dl>
+          <button class="btn sacola__finalizar" type="button" data-finalizar>Finalizar compra <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+          <p class="meta sacola__demo" data-checkout-aviso role="status" aria-live="polite">Loja de demonstração: nenhum pagamento é cobrado.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="busca-overlay" id="busca" aria-labelledby="busca-titulo">
+      <div class="wrap busca-overlay__conteudo">
+        <div class="busca-overlay__topo">
+          <p id="busca-titulo" class="indice"><em>(?)</em> Buscar na loja</p>
+          <button class="sacola__fechar" type="button" data-fechar aria-label="Fechar busca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button>
+        </div>
+        <form class="busca-overlay__form" role="search" action="novidades.html" method="get">
+          <label class="sr-only" for="busca-campo">O que você procura?</label>
+          <input class="busca-overlay__campo" id="busca-campo" name="q" type="search" placeholder="O que você procura?" autocomplete="off" aria-controls="busca-resultados">
+        </form>
+        <p class="meta busca-overlay__status" data-busca-status role="status" aria-live="polite"></p>
+        <ul class="busca-overlay__resultados" id="busca-resultados" role="list" data-busca-resultados></ul>
+        <p class="busca-overlay__sugestoes meta">Experimente: <a class="link" href="novidades.html?q=jaqueta">jaqueta</a> <a class="link" href="novidades.html?q=tênis">tênis</a> <a class="link" href="novidades.html?categoria=acessorios">acessórios</a></p>
+      </div>
+    </dialog>

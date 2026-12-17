@@ -18,12 +18,18 @@
 
     <main id="conteudo">
       <section class="hero-promo">
+        <div class="hero-promo__midia" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcset="/src/assets/img/promocoes/promo-hero-1280.avif 1280w, /src/assets/img/promocoes/promo-hero-2560.avif 2560w" sizes="100vw">
+            <img src="/src/assets/img/promocoes/promo-hero-1280.webp" srcset="/src/assets/img/promocoes/promo-hero-1280.webp 1280w, /src/assets/img/promocoes/promo-hero-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
         <div class="wrap">
           <p class="indice"><em>(03)</em> Outono, por tempo limitado</p>
           <h1 class="hero-promo__titulo"><span>Super</span> <span class="serif">promoções</span></h1>
           <p class="lead" style="color:var(--bone)">Descontos imperdíveis em toda a loja, só por tempo limitado. Aproveite enquanto duram.</p>
           <div class="hero__cta">
-            <a class="btn" href="#ofertas">Ver ofertas <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+            <a class="btn" href="#ofertas" data-magnetico>Ver ofertas <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
           </div>
         </div>
       </section>
@@ -63,17 +69,17 @@
             <p class="lead">Descontos exclusivos nesta semana. A sua chance de economizar em produtos selecionados.</p>
           </div>
           <div class="grid ofertas">
-          <article class="produto" data-produto="camiseta">
+          <article class="produto" data-produto="camiseta" data-valor="49.99">
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/camiseta.avif">
-                <img src="/src/assets/img/produtos/camiseta.webp" width="350" height="422" alt="Modelo de touca preta vestindo camiseta mostarda, encostado numa parede de concreto." loading="lazy" decoding="async">
+                <img src="/src/assets/img/produtos/camiseta.webp" width="720" height="900" alt="Camiseta de algodão pesado verde-limão neon, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 01</span>
             </div>
             <div class="produto__topo">
-              <h3>Camiseta Conforto Neon</h3>
+              <h3><a class="produto__link" href="novidades.html#p-camiseta">Camiseta Conforto Neon</a></h3>
               <button class="like" type="button" aria-pressed="false" aria-label="Favoritar Camiseta Conforto Neon">
                 <svg class="icone icone--vazio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
                 <svg class="icone icone--cheio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
@@ -82,20 +88,20 @@
             <p class="produto__desc">Tons vibrantes e 100% algodão para estilo e conforto no seu dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 69,99</del><span class="sr-only"> por </span><ins>R$ 49,99</ins></p>
-              <a class="link" href="novidades.html#p-camiseta">Ver mais<span class="sr-only">: Camiseta Conforto Neon</span></a>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Camiseta Conforto Neon</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="calca">
+          <article class="produto" data-produto="calca" data-valor="149.99">
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/calca.avif">
-                <img src="/src/assets/img/produtos/calca.webp" width="350" height="422" alt="Modelo com calça wide leg bege clara e camisa marrom, num campo aberto." loading="lazy" decoding="async">
+                <img src="/src/assets/img/produtos/calca.webp" width="720" height="900" alt="Calça wide leg de linho bege, cintura alta com pregas, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 02</span>
             </div>
             <div class="produto__topo">
-              <h3>Calça Wide Leg Linho</h3>
+              <h3><a class="produto__link" href="novidades.html#p-calca">Calça Wide Leg Linho</a></h3>
               <button class="like" type="button" aria-pressed="false" aria-label="Favoritar Calça Wide Leg Linho">
                 <svg class="icone icone--vazio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
                 <svg class="icone icone--cheio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
@@ -104,20 +110,20 @@
             <p class="produto__desc">Caimento perfeito, do casual ao elegante. Ideal para qualquer ocasião.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 179,99</del><span class="sr-only"> por </span><ins>R$ 149,99</ins></p>
-              <a class="link" href="novidades.html#p-calca">Ver mais<span class="sr-only">: Calça Wide Leg Linho</span></a>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Calça Wide Leg Linho</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="tenis">
+          <article class="produto" data-produto="tenis" data-valor="179.99">
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/tenis.avif">
-                <img src="/src/assets/img/produtos/tenis.webp" width="350" height="422" alt="Tênis branco de solado grosso, usado com meias brancas, sobre piso molhado." loading="lazy" decoding="async">
+                <img src="/src/assets/img/produtos/tenis.webp" width="720" height="900" alt="Tênis branco de trilha com solado grosso, cadarço vermelho e detalhes em verde-limão, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 03</span>
             </div>
             <div class="produto__topo">
-              <h3>Tênis Chunky V2</h3>
+              <h3><a class="produto__link" href="novidades.html#p-tenis">Tênis Chunky V2</a></h3>
               <button class="like" type="button" aria-pressed="false" aria-label="Favoritar Tênis Chunky V2">
                 <svg class="icone icone--vazio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
                 <svg class="icone icone--cheio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
@@ -126,20 +132,20 @@
             <p class="produto__desc">Conforto extremo e design moderno para o seu dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 249,99</del><span class="sr-only"> por </span><ins>R$ 179,99</ins></p>
-              <a class="link" href="novidades.html#p-tenis">Ver mais<span class="sr-only">: Tênis Chunky V2</span></a>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Tênis Chunky V2</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="oculos">
+          <article class="produto" data-produto="oculos" data-valor="99.99">
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/oculos.avif">
-                <img src="/src/assets/img/produtos/oculos.webp" width="350" height="422" alt="Modelo de cabelo platinado usando óculos redondos de armação fina e camiseta branca." loading="lazy" decoding="async">
+                <img src="/src/assets/img/produtos/oculos.webp" width="720" height="900" alt="Óculos redondos de armação fina grafite e lentes escuras, sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 04</span>
             </div>
             <div class="produto__topo">
-              <h3>Óculos Redondo Grafite</h3>
+              <h3><a class="produto__link" href="novidades.html#p-oculos">Óculos Redondo Grafite</a></h3>
               <button class="like" type="button" aria-pressed="false" aria-label="Favoritar Óculos Redondo Grafite">
                 <svg class="icone icone--vazio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
                 <svg class="icone icone--cheio" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>
@@ -148,7 +154,7 @@
             <p class="produto__desc">Armação metálica minimalista com lente premium.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 119,99</del><span class="sr-only"> por </span><ins>R$ 99,99</ins></p>
-              <a class="link" href="novidades.html#p-oculos">Ver mais<span class="sr-only">: Óculos Redondo Grafite</span></a>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Óculos Redondo Grafite</span></button>
             </div>
           </article>
           </div>

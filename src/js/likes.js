@@ -1,30 +1,27 @@
 // Like: alterna aria-pressed; o CSS troca a FORMA do ícone (coração vazio ↔ cheio).
 // Os favoritos ficam salvos no localStorage, pela id do produto.
+import { ler, salvar } from './armazenamento.js';
+
 const CHAVE = 'meteora:favoritos';
 
-function lerFavoritos() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(CHAVE)) ?? []);
-  } catch {
-    return new Set();
-  }
-}
+export const lerFavoritos = () => new Set(ler(CHAVE, []));
 
-function salvarFavoritos(favoritos) {
-  try {
-    localStorage.setItem(CHAVE, JSON.stringify([...favoritos]));
-  } catch {
-    // Sem armazenamento (modo privado restrito): o like funciona só na sessão.
-  }
+function atualizarContador(favoritos) {
+  const n = favoritos.size;
+  document.querySelectorAll('[data-contador-favoritos]').forEach((el) => {
+    el.textContent = n;
+    el.hidden = n === 0;
+  });
+  document.querySelectorAll('[data-link-favoritos]').forEach((el) => {
+    el.setAttribute('aria-label', n ? `Favoritos, ${n} ${n === 1 ? 'peça' : 'peças'}` : 'Favoritos');
+  });
 }
 
 export function iniciarLikes() {
-  const botoes = document.querySelectorAll('.like');
-  if (!botoes.length) return;
-
   const favoritos = lerFavoritos();
+  atualizarContador(favoritos);
 
-  botoes.forEach((btn) => {
+  document.querySelectorAll('.like').forEach((btn) => {
     const id = btn.closest('[data-produto]')?.dataset.produto;
     if (id && favoritos.has(id)) btn.setAttribute('aria-pressed', 'true');
 
@@ -33,7 +30,8 @@ export function iniciarLikes() {
       btn.setAttribute('aria-pressed', String(ativo));
       if (!id) return;
       ativo ? favoritos.add(id) : favoritos.delete(id);
-      salvarFavoritos(favoritos);
+      salvar(CHAVE, [...favoritos]);
+      atualizarContador(favoritos);
     });
   });
 }
