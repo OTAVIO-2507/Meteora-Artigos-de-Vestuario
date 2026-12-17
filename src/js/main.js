@@ -14,6 +14,7 @@ import { iniciarCursor } from './cursor.js';
 import { iniciarQuickview } from './quickview.js';
 import { iniciarCategorias } from './categorias.js';
 import { iniciarLojas } from './lojas.js';
+import { iniciarPromocoes } from './promocoes.js';
 
 // Cada módulo verifica se os elementos dele existem na página antes de agir,
 // então o mesmo script serve para todas as páginas sem gerar erros.
@@ -29,6 +30,7 @@ iniciarRelogio();
 iniciarQuickview();
 iniciarCategorias();
 iniciarLojas();
+iniciarPromocoes();
 
 // Movimento por último: mede a página já montada pelos módulos acima.
 const pronto = iniciarPreloader();
