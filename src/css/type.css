@@ -1,26 +1,23 @@
 /* Tipografia.
-   Títulos: Archivo condensado e pesado, em caixa alta, como cartaz.
-   Destaques: uma ou duas palavras em Instrument Serif itálica, em caixa baixa. */
+   Títulos: Inter Tight 600, caixa normal, espaçamento bem apertado, grandes.
+   Destaques: a mesma família em peso leve, sem itálico e sem outra fonte. */
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: var(--largura-display);
-  line-height: 0.86;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
 h2 {
   font-size: var(--fs-h2);
-  text-transform: uppercase;
 }
 
 h3 {
   font-size: var(--fs-h3);
   font-weight: 650;
-  font-stretch: 88%;
   line-height: 1.15;
   letter-spacing: 0;
 }
@@ -29,20 +26,17 @@ p {
   text-wrap: pretty;
 }
 
-/* Palavra em itálico editorial dentro de um título. */
+/* Destaque dentro de um título: mesma fonte, peso leve. */
 .serif {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-stretch: normal;
+  font-style: normal;
+  font-weight: 300;
   text-transform: none;
-  letter-spacing: -0.02em;
 }
 
 h1 .serif,
 h2 .serif {
-  font-size: 1.08em;
-  line-height: 0.8;
+  font-size: 1em;
+  line-height: inherit;
 }
 
 /* Texto miúdo de apoio: preço, contagem, etiquetas. Sem caixa alta forçada. */
@@ -62,10 +56,9 @@ h2 .serif {
 }
 
 .indice em {
-  font-family: var(--font-serif);
-  font-size: 1.35em;
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--volt);
 }
 
@@ -106,4 +99,10 @@ h2 .serif {
   .titulo-secao .lead {
     padding-bottom: 0.4rem;
   }
+}
+
+/* Sem itálico no sistema: ênfase vem do peso e da cor. */
+em,
+i {
+  font-style: normal;
 }

@@ -67,40 +67,33 @@ function heroTitulo(pronto) {
   pronto.then(() => tl.play());
 }
 
-// Hero da home: as duas linhas do título seguem o ponteiro em profundidades
-// diferentes e, ao rolar, se afastam (uma para cada lado) enquanto o hero sai.
+// Hero da home: a palavra do título acompanha o ponteiro de leve e, ao rolar,
+// desliza para a esquerda enquanto a faixa de informações e o rodapé somem.
 function heroInteracao() {
   const hero = document.querySelector('.hero');
-  const linhas = hero?.querySelectorAll('.hero__linha');
-  if (!hero || linhas?.length !== 2) return;
-  const [cima, baixo] = linhas;
+  const linha = hero?.querySelector('.hero__linha');
+  if (!hero || !linha) return;
 
   if (window.matchMedia('(pointer: fine)').matches) {
-    const qx1 = gsap.quickTo(cima, 'x', { duration: 1.2, ease: 'power3.out' });
-    const qy1 = gsap.quickTo(cima, 'y', { duration: 1.2, ease: 'power3.out' });
-    const qx2 = gsap.quickTo(baixo, 'x', { duration: 1.6, ease: 'power3.out' });
-    const qy2 = gsap.quickTo(baixo, 'y', { duration: 1.6, ease: 'power3.out' });
+    const qx = gsap.quickTo(linha, 'x', { duration: 1.4, ease: 'power3.out' });
+    const qy = gsap.quickTo(linha, 'y', { duration: 1.4, ease: 'power3.out' });
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      qx1(nx * -18);
-      qy1(ny * -10);
-      qx2(nx * 30);
-      qy2(ny * 14);
+      qx(((e.clientX - r.left) / r.width - 0.5) * -24);
+      qy(((e.clientY - r.top) / r.height - 0.5) * -10);
     });
     hero.addEventListener('pointerleave', () => {
-      qx1(0);
-      qy1(0);
-      qx2(0);
-      qy2(0);
+      qx(0);
+      qy(0);
     });
   }
 
-  const sai = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
-  gsap.to(cima, { xPercent: -14, ease: 'none', scrollTrigger: sai });
-  gsap.to(baixo, { xPercent: 18, ease: 'none', scrollTrigger: sai });
-  gsap.to(hero.querySelectorAll('.hero__topo, .hero__rodape, .hero__selo'), {
+  gsap.to(linha, {
+    xPercent: -12,
+    ease: 'none',
+    scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
+  });
+  gsap.to(hero.querySelectorAll('.hero__topo, .hero__rodape'), {
     opacity: 0,
     ease: 'none',
     scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true },
@@ -209,7 +202,7 @@ function manifesto() {
     const split = SplitText.create(texto, { type: 'words', aria: 'hidden' });
     gsap.fromTo(
       split.words,
-      { opacity: 0.18 },
+      { opacity: 0.4 },
       {
         opacity: 1,
         ease: 'none',

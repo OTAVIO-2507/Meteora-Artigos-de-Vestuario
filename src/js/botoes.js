@@ -29,7 +29,9 @@ function disco() {
 
 function montarSelo(botao, texto) {
   const id = `selo-btn-${++contador}`;
-  const volta = `${texto} · `.repeat(3).toLowerCase();
+  // Cabe em torno de 44 caracteres no anel; textos longos dão menos voltas.
+  const voltas = Math.max(1, Math.floor(44 / (texto.length + 3)));
+  const volta = `${texto} · `.repeat(voltas).toLowerCase();
   botao.insertAdjacentHTML(
     'afterbegin',
     `<span class="sr-only">${texto}</span>

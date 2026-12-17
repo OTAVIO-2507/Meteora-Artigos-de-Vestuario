@@ -84,16 +84,14 @@ html.lenis {
   max-width: 22ch;
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 1rem + 5vw, 6.5rem);
-  font-weight: 800;
-  font-stretch: 68%;
-  line-height: 0.95;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
   color: var(--bone);
 }
 
 .manifesto__texto .serif {
-  font-weight: 400;
-  text-transform: none;
+  font-weight: 300;
   color: var(--volt);
 }
 
@@ -198,7 +196,6 @@ html.com-cursor select {
   translate: -50% -50%;
   white-space: nowrap;
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: 1.05rem;
   color: var(--ink);
   opacity: 0;
@@ -282,7 +279,6 @@ html.com-preloader body {
   font-family: var(--font-display);
   font-size: clamp(6rem, 3rem + 16vw, 18rem);
   font-weight: 850;
-  font-stretch: 62%;
   line-height: 0.8;
   font-variant-numeric: tabular-nums;
 }
@@ -434,9 +430,7 @@ html.com-preloader body {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
   font-weight: 850;
-  font-stretch: 62%;
   line-height: 0.9;
-  text-transform: uppercase;
 }
 
 .quickview__preco {
@@ -458,7 +452,6 @@ html.com-preloader body {
 .quickview__tamanhos legend {
   margin-bottom: 0.75rem;
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: 1.15rem;
   color: var(--volt);
 }
@@ -642,7 +635,6 @@ html.com-preloader body {
 
 .categorias--lista .categoria__indice {
   font-family: var(--font-serif);
-  font-style: italic;
   font-size: 1.4rem;
   color: var(--volt);
 }
@@ -650,7 +642,6 @@ html.com-preloader body {
 .categorias--lista .categoria__nome {
   font-size: clamp(3rem, 1rem + 5vw, 7.5rem);
   font-weight: 850;
-  font-stretch: 62%;
   line-height: 0.9;
   transition: transform 500ms var(--ease-meteor);
 }
