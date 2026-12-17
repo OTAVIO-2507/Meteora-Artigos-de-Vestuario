@@ -50,13 +50,17 @@
           </div>
           <div class="filtros__meta" style="padding-block:1.25rem">
             <p class="filtros__contagem meta" data-contagem aria-live="polite">8 peças</p>
+            <p class="filtros__busca meta" data-favoritos-ativo hidden>
+              <span>Mostrando só seus favoritos</span>
+              <a class="link" href="novidades.html">Ver tudo</a>
+            </p>
             <p class="filtros__busca meta" data-busca-ativa hidden>
               <span>Busca: “<span data-busca-termo></span>”</span>
               <button class="link" type="button" data-limpar-busca>Limpar busca</button>
             </p>
           </div>
           <div class="grid" id="catalogo-grid">
-          <article class="produto" data-produto="camiseta" id="p-camiseta" data-cat="camisetas" data-preco="70" data-novo="2025-10-15">
+          <article class="produto" data-produto="camiseta" data-valor="69.99" id="p-camiseta" data-cat="camisetas" data-preco="70" data-novo="2025-10-15">
             <div class="produto__midia">
               <span class="badge">Novo</span>
               <picture>
@@ -75,9 +79,10 @@
             <p class="produto__desc">Algodão 100% e tons vibrantes que destacam qualquer composição.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 69,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Camiseta Conforto Neon</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="calca" id="p-calca" data-cat="calcas" data-preco="180" data-novo="2025-10-10">
+          <article class="produto" data-produto="calca" data-valor="179.99" id="p-calca" data-cat="calcas" data-preco="180" data-novo="2025-10-10">
             <div class="produto__midia">
               <span class="badge">Drop</span>
               <picture>
@@ -96,9 +101,10 @@
             <p class="produto__desc">Caimento impecável e versátil do casual ao elegante.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 179,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Calça Wide Leg Linho</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="tenis" id="p-tenis" data-cat="calcados" data-preco="250" data-novo="2025-09-25">
+          <article class="produto" data-produto="tenis" data-valor="249.99" id="p-tenis" data-cat="calcados" data-preco="250" data-novo="2025-09-25">
             <div class="produto__midia">
               <span class="badge">Hype</span>
               <picture>
@@ -117,9 +123,10 @@
             <p class="produto__desc">Solado robusto e conforto extremo para o dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 249,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Tênis Chunky V2</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="oculos" id="p-oculos" data-cat="acessorios" data-preco="120" data-novo="2025-10-21">
+          <article class="produto" data-produto="oculos" data-valor="119.99" id="p-oculos" data-cat="acessorios" data-preco="120" data-novo="2025-10-21">
             <div class="produto__midia">
               <span class="badge">Exclusivo</span>
               <picture>
@@ -138,9 +145,10 @@
             <p class="produto__desc">Armação metálica minimalista com lente premium.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 119,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Óculos Redondo Grafite</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="bolsa" id="p-bolsa" data-cat="acessorios" data-preco="120" data-novo="2025-10-18">
+          <article class="produto" data-produto="bolsa" data-valor="119.99" id="p-bolsa" data-cat="acessorios" data-preco="120" data-novo="2025-10-18">
             <div class="produto__midia">
               <span class="badge">Premium</span>
               <picture>
@@ -159,9 +167,10 @@
             <p class="produto__desc">Couro sintético de alta duração para te acompanhar sempre.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 119,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Bolsa Coringa Camel</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="jaqueta" id="p-jaqueta" data-cat="casacos" data-preco="90" data-novo="2025-10-20">
+          <article class="produto" data-produto="jaqueta" data-valor="89.99" id="p-jaqueta" data-cat="casacos" data-preco="90" data-novo="2025-10-20">
             <div class="produto__midia">
               <span class="badge">Color Pop</span>
               <picture>
@@ -180,9 +189,10 @@
             <p class="produto__desc">Jaqueta vintage, aconchegante para qualquer ocasião.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 89,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Jaqueta Vintage</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="casaco" id="p-casaco" data-cat="casacos" data-preco="360" data-novo="2025-10-20">
+          <article class="produto" data-produto="casaco" data-valor="359.99" id="p-casaco" data-cat="casacos" data-preco="360" data-novo="2025-10-20">
             <div class="produto__midia">
               <span class="badge">Kit inverno</span>
               <picture>
@@ -201,9 +211,10 @@
             <p class="produto__desc">Casaco de inverno + touca e óculos, estilo e conforto para o frio.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 359,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Casaco de Inverno</span></button>
             </div>
           </article>
-          <article class="produto" data-produto="regata" id="p-regata" data-cat="camisetas" data-preco="50" data-novo="2025-10-20">
+          <article class="produto" data-produto="regata" data-valor="49.99" id="p-regata" data-cat="camisetas" data-preco="50" data-novo="2025-10-20">
             <div class="produto__midia">
               <span class="badge">Lançamento</span>
               <picture>
@@ -222,6 +233,7 @@
             <p class="produto__desc">Regata leve e confortável, ideal para dias quentes com estilo.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 49,99</p>
+              <button class="btn btn--sm btn--add" type="button" data-adicionar><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Sacola<span class="sr-only">: adicionar Regata Old</span></button>
             </div>
           </article>
           </div>
