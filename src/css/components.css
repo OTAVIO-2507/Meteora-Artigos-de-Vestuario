@@ -355,7 +355,7 @@ a.acao .acao__qtd {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.35) brightness(0.9);
+  filter: brightness(0.82);
   transition:
     transform 700ms var(--ease-meteor),
     filter 400ms ease;

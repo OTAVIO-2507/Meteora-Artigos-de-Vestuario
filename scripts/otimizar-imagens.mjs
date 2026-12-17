@@ -14,27 +14,16 @@ const hero = [
   { src: 'src/assets/img/hero/hero-3-tenis-impacto.jpg', nome: 'hero-3', foco: 0.7 },
 ];
 
-// Imagens pequenas: uma largura só, no tamanho original.
-const simples = [
-  ['assets/Desktop/produtos/camiseta.png', 'produtos/camiseta'],
-  ['assets/Desktop/produtos/calca.png', 'produtos/calca'],
-  ['assets/Desktop/produtos/tenis.png', 'produtos/tenis'],
-  ['assets/Desktop/produtos/oculos.png', 'produtos/oculos'],
-  ['assets/Desktop/produtos/bolsa.png', 'produtos/bolsa'],
-  ['assets/Desktop/produtos/jaqueta-jeans.png', 'produtos/jaqueta-jeans'],
-  ['assets/Tablet/produtos/Jaqueta.jpg', 'produtos/jaqueta-vintage'],
-  ['assets/Tablet/produtos/Casaco.jpg', 'produtos/casaco-inverno'],
-  ['assets/Tablet/produtos/regata_branca.jpg', 'produtos/regata-old'],
-  ['assets/Desktop/categorias/categoria-camiseta.png', 'categorias/camisetas'],
-  ['assets/Desktop/categorias/categoria-bolsa.png', 'categorias/bolsas'],
-  ['assets/Desktop/categorias/categoria-calcados.png', 'categorias/calcados'],
-  ['assets/Desktop/categorias/categoria-calcas.png', 'categorias/calcas'],
-  ['assets/Desktop/categorias/categoria-casacos.png', 'categorias/casacos'],
-  ['assets/Desktop/categorias/categoria-oculos.png', 'categorias/oculos'],
-  ['assets/Lojas/loja1.jpg', 'lojas/loja-1'],
-  ['assets/Lojas/loja2.jpg', 'lojas/loja-2'],
-  ['assets/Lojas/loja3.jpg', 'lojas/loja-3'],
+// Fotos de catálogo geradas para a marca (originais em JPG, ao lado das saídas).
+// [pasta, nomes, largura final]. Uma largura só, já pensada para telas 2x.
+const catalogo = [
+  ['produtos', ['tenis', 'camiseta', 'calca', 'oculos', 'bolsa', 'jaqueta-vintage', 'casaco-inverno', 'regata-old'], 720],
+  ['categorias', ['camisetas', 'bolsas', 'calcados', 'calcas', 'casacos', 'oculos'], 480],
+  ['lojas', ['loja-1', 'loja-2', 'loja-3'], 1200],
 ];
+
+// Banner da página de Promoções (16:9), em duas larguras para o srcset.
+const promo = { src: 'src/assets/img/promocoes/promo-hero.jpg', larguras: [1280, 2560] };
 
 async function salvar(pipeline, destino) {
   await mkdir(path.dirname(destino), { recursive: true });
@@ -63,6 +52,13 @@ for (const h of hero) {
   await salvar(celular.clone().resize({ width: 720 }), `${OUT}/hero/${h.nome}-celular-720`);
 }
 
-for (const [src, nome] of simples) {
-  await salvar(sharp(src), `${OUT}/${nome}`);
+for (const [pasta, nomes, largura] of catalogo) {
+  for (const nome of nomes) {
+    const base = sharp(`${OUT}/${pasta}/${nome}.jpg`).resize({ width: largura });
+    await salvar(base, `${OUT}/${pasta}/${nome}`);
+  }
+}
+
+for (const w of promo.larguras) {
+  await salvar(sharp(promo.src).resize({ width: w }), `${OUT}/promocoes/promo-hero-${w}`);
 }
