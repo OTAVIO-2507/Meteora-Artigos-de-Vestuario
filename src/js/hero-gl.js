@@ -114,7 +114,15 @@ export async function iniciarHeroGL() {
   const canvas = document.createElement('canvas');
   canvas.className = 'hero__gl';
   canvas.setAttribute('aria-hidden', 'true');
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+  // Sem GPU de verdade (renderização por software) o shader pesa demais: fica a foto.
+  // ?gl=forcar ignora essa trava, para testar em navegador sem GPU.
+  const forcar = new URLSearchParams(location.search).get('gl') === 'forcar';
+  const gl = canvas.getContext('webgl', {
+    antialias: false,
+    alpha: false,
+    powerPreference: 'high-performance',
+    failIfMajorPerformanceCaveat: !forcar,
+  });
   if (!gl) return;
 
   // Programa e geometria (um retângulo que cobre a tela).
@@ -173,7 +181,7 @@ export async function iniciarHeroGL() {
   let altura = 1;
   const medir = () => {
     const r = palco.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     largura = Math.max(1, Math.round(r.width * dpr));
     altura = Math.max(1, Math.round(r.height * dpr));
     canvas.width = largura;

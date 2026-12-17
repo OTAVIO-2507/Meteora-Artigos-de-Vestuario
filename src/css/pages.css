@@ -526,10 +526,14 @@
 .ticket--violeta {
   background: var(--violet);
   border-color: transparent;
+  color: var(--ink);
 }
 
-.ticket--violeta p {
-  color: var(--bone);
+/* Tinta sobre o violeta: o claro não passa no contraste AA em texto pequeno. */
+.ticket--violeta p,
+.ticket--violeta .indice,
+.ticket--violeta .indice em {
+  color: var(--ink);
 }
 
 .cupom {
@@ -734,4 +738,39 @@
   background: var(--volt);
   box-shadow: 0 0 24px 6px rgb(218 255 1 / 0.45);
   transform: translate(-50%, -50%);
+}
+
+/* Selo de loja aberta/fechada (horário de São Paulo). */
+.loja__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 0.2rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.loja__status::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.loja__status.is-aberta {
+  color: var(--bone);
+}
+
+.loja__status.is-aberta::before {
+  background: var(--volt);
+  box-shadow: 0 0 0 0 rgb(218 255 1 / 0.6);
+  animation: pulso 2s ease-out infinite;
+}
+
+@keyframes pulso {
+  to {
+    box-shadow: 0 0 0 0.5rem rgb(218 255 1 / 0);
+  }
 }
