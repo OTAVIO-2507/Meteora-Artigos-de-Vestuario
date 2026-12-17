@@ -24,7 +24,7 @@
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 900ms ease, visibility 0s linear 900ms;
+  transition: opacity 450ms ease, visibility 0s linear 450ms;
   visibility: hidden;
 }
 
@@ -855,7 +855,7 @@
   gap: 0.75rem;
   align-content: center;
   justify-items: start;
-  padding: 1.5rem clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  padding: 1.5rem clamp(1rem, 0.25rem + 2vw, 2.75rem);
   border-top: 2px dashed rgb(11 11 13 / 0.35);
   background: var(--volt);
 }
@@ -870,11 +870,12 @@
   flex-wrap: nowrap;
   align-items: center;
   white-space: nowrap;
-  padding: 0.9rem 1.1rem 0.8rem;
+  max-width: 100%;
+  padding: 0.8rem 0.9rem 0.7rem;
   border: 2px solid var(--ink);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 0.8rem + 1vw, 1.75rem);
+  font-size: clamp(1.1rem, 0.45rem + 1.05vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
 }

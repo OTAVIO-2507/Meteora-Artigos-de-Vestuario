@@ -47,7 +47,7 @@ function iniciarLenis() {
 function heroTitulo(pronto) {
   const titulo = document.querySelector('.hero__titulo, .hero-promo__titulo');
   if (!titulo) return;
-  const split = SplitText.create(titulo, { type: 'chars', mask: 'chars' });
+  const split = SplitText.create(titulo, { type: 'chars', mask: 'chars', charsClass: 'letra' });
   const promo = titulo.classList.contains('hero-promo__titulo');
   const tl = gsap.timeline({ paused: true, delay: 0.1 });
   tl.from(split.chars, {
@@ -107,6 +107,7 @@ function titulosSecao() {
     SplitText.create(h, {
       type: 'lines',
       mask: 'lines',
+      linesClass: 'linha',
       autoSplit: true,
       onSplit: (self) =>
         gsap.from(self.lines, {

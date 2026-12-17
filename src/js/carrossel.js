@@ -1,6 +1,6 @@
 // Carrossel do hero: troca a cada 6 s, com pausa visível (WCAG 2.2.2),
 // setas, teclado e sem autoplay quando o usuário prefere menos movimento.
-const INTERVALO = 6000;
+const INTERVALO = 5000;
 
 export function iniciarCarrossel() {
   const raiz = document.querySelector('[data-carrossel]');

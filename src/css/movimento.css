@@ -14,11 +14,11 @@ html.lenis {
   overflow: clip;
 }
 
-/* SplitText: máscaras de linha/letra não podem cortar descendentes do itálico. */
-.hero__titulo [class*="-mask"],
-.hero-promo__titulo [class*="-mask"] {
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+/* SplitText: com entrelinha apertada, a máscara cortaria acentos e
+   descendentes (g, p, ç). Folga em cima e embaixo, sem mudar o layout. */
+[class*="-mask"] {
+  padding-block: 0.2em 0.25em;
+  margin-block: -0.2em -0.25em;
 }
 
 /* O wordmark do rodapé não pode quebrar quando vira letras separadas. */
