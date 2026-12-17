@@ -1,0 +1,23 @@
+<header class="header" data-header>
+      <div class="wrap header__barra">
+        <a class="logo" href="index.html" aria-label="Meteora, página inicial">Meteora<span class="logo__rastro" aria-hidden="true"></span></a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao>
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9h16"/><path d="M4 15h16"/></svg><span data-menu-rotulo>Menu</span>
+        </button>
+        <div class="header__painel" id="menu-principal">
+          <nav class="nav" aria-label="Principal">
+            <ul class="nav__lista">
+              <li><a class="nav__link" href="index.html" data-nav="index"><span class="nav__texto">Home</span><sup aria-hidden="true">01</sup></a></li>
+              <li><a class="nav__link" href="novidades.html" data-nav="novidades"><span class="nav__texto">Novidades</span><sup aria-hidden="true">02</sup></a></li>
+              <li><a class="nav__link" href="promocoes.html" data-nav="promocoes"><span class="nav__texto">Promoções</span><sup aria-hidden="true">03</sup></a></li>
+              <li><a class="nav__link" href="Lojas.html" data-nav="Lojas"><span class="nav__texto">Lojas</span><sup aria-hidden="true">04</sup></a></li>
+            </ul>
+          </nav>
+          <form class="busca" role="search" action="novidades.html" method="get">
+            <label class="sr-only" for="busca-produto">Buscar produto</label>
+            <input class="busca__campo" id="busca-produto" name="q" type="search" placeholder="Buscar produto" autocomplete="off">
+            <button class="busca__botao" type="submit" aria-label="Buscar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+          </form>
+        </div>
+      </div>
+    </header>
