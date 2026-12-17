@@ -7,10 +7,11 @@ import path from 'node:path';
 const OUT = 'src/assets/img';
 
 // Fotos do hero (2986×1280). "foco" é a posição horizontal do assunto (0 a 1),
-// usada para os recortes de tablet (4:3) e celular (9:16).
+// usada para os recortes de tablet (4:3) e celular (9:16). "espelhar" inverte a
+// foto na horizontal para o assunto ficar à direita, longe do título.
 const hero = [
   { src: 'src/assets/img/hero/hero-1-modelo-caminhando.jpg', nome: 'hero-1', foco: 0.73 },
-  { src: 'src/assets/img/hero/hero-2-modelo-agachado.jpg', nome: 'hero-2', foco: 0.26 },
+  { src: 'src/assets/img/hero/hero-2-modelo-agachado.jpg', nome: 'hero-2', foco: 0.74, espelhar: true },
   { src: 'src/assets/img/hero/hero-3-tenis-impacto.jpg', nome: 'hero-3', foco: 0.7 },
 ];
 
@@ -40,9 +41,14 @@ function recorte(largura, altura, proporcao, foco) {
   return { left, top: 0, width: w, height: altura };
 }
 
+const so = process.argv[2]; // opcional: "hero-2" gera só essa foto
+
 for (const h of hero) {
-  const base = sharp(h.src);
-  const { width, height } = await base.metadata();
+  if (so && h.nome !== so) continue;
+  const original = sharp(h.src);
+  const { width, height } = await original.metadata();
+  // O flop precisa virar um buffer antes: o sharp aplicaria o recorte antes de espelhar.
+  const base = h.espelhar ? sharp(await original.clone().flop().toBuffer()) : original;
   for (const w of [1280, 1920, 2560]) {
     await salvar(base.clone().resize({ width: w }), `${OUT}/hero/${h.nome}-desktop-${w}`);
   }
@@ -51,6 +57,8 @@ for (const h of hero) {
   const celular = base.clone().extract(recorte(width, height, 9 / 16, h.foco));
   await salvar(celular.clone().resize({ width: 720 }), `${OUT}/hero/${h.nome}-celular-720`);
 }
+
+if (so) process.exit(0);
 
 for (const [pasta, nomes, largura] of catalogo) {
   for (const nome of nomes) {
