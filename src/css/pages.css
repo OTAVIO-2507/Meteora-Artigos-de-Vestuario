@@ -120,6 +120,8 @@
   font-weight: 600;
   line-height: 0.8;
   letter-spacing: -0.075em;
+  /* Espaço para o descendente do "p" não encostar nos controles. */
+  margin-bottom: 0.26em;
 }
 
 .hero__linha {
