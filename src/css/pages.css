@@ -1012,12 +1012,6 @@
   font-size: 0.55em;
 }
 
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .selo__anel {
     animation: none;
@@ -1123,6 +1117,188 @@
     grid-column: 1 / span 5;
     grid-row: 1;
   }
+}
+
+/* Resumo no topo: "2 de 3 lojas abertas agora" */
+.lojas-topo {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+.lojas-resumo {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.lojas-resumo__num {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 3rem + 7vw, 10rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.75;
+  color: var(--volt);
+  font-variant-numeric: tabular-nums;
+}
+
+.lojas-resumo__texto {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 0.2rem;
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.lojas-resumo__texto .serif {
+  font-weight: 400;
+  font-size: 1.15em;
+}
+
+.lojas-resumo__hora {
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 64em) {
+  .lojas-topo {
+    grid-template-columns: 6fr 5fr;
+    gap: var(--gutter);
+  }
+
+  .lojas-resumo {
+    justify-self: end;
+  }
+}
+
+/* Palco do desktop (montado por lojas.js): fotos fixas à esquerda, lojas à direita. */
+.lojas__cena {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.lojas__palco {
+  position: sticky;
+  top: calc(var(--header-h) + 1.5rem);
+  grid-column: 1 / span 6;
+  height: calc(100svh - var(--header-h) - 3rem);
+  overflow: hidden;
+  border-radius: var(--raio);
+  background: var(--ink-2);
+}
+
+.lojas__quadro {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+.lojas__quadro img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78);
+}
+
+.lojas__quadro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgb(11 11 13 / 0.75));
+}
+
+.lojas__quadro figcaption {
+  position: absolute;
+  left: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  right: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  bottom: clamp(1rem, 0.75rem + 1.5vw, 2rem);
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lojas__quadro-num {
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 4rem + 9vw, 14rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.72;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--bone);
+}
+
+.lojas__quadro-nome {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+  font-style: italic;
+  color: var(--volt);
+}
+
+.lojas__marcador {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 10;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.lojas__marcador span {
+  width: 1.5rem;
+  height: 3px;
+  background: rgb(242 240 234 / 0.35);
+  transition: background-color 300ms ease, width 500ms var(--ease-meteor);
+}
+
+.lojas__marcador span.is-ativo {
+  width: 3rem;
+  background: var(--volt);
+}
+
+.lojas--palco {
+  grid-column: 8 / -1;
+  gap: 0;
+}
+
+.lojas--palco .loja {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-h));
+  padding-block: 3rem;
+  border-top: 0;
+  opacity: 0.28;
+  transition: opacity 600ms ease;
+}
+
+.lojas--palco .loja.is-ativa {
+  opacity: 1;
+}
+
+.lojas--palco .loja__midia {
+  display: none;
+}
+
+.lojas--palco .loja h2 {
+  font-size: clamp(4rem, 1rem + 6.5vw, 8.5rem);
+  line-height: 0.85;
+}
+
+.lojas--palco .loja__numero {
+  display: none;
+}
+
+.loja .btn {
+  margin-top: 0.5rem;
 }
 
 /* =========== 404 =========== */
