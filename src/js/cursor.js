@@ -36,6 +36,26 @@ export function iniciarCursor() {
   document.body.append(cursor);
   document.documentElement.classList.add('com-cursor');
 
+  // Sacola, busca e quick view abrem com showModal(), na camada superior, que
+  // fica acima de qualquer z-index. O cursor vira um popover e é reaberto
+  // depois de cada modal, para ficar por cima dele.
+  if ('showPopover' in HTMLElement.prototype) {
+    cursor.popover = 'manual';
+    const trazerParaFrente = () => {
+      if (cursor.matches(':popover-open')) cursor.hidePopover();
+      cursor.showPopover();
+    };
+    trazerParaFrente();
+    new MutationObserver((mudancas) => {
+      if (mudancas.some((m) => m.target.matches('dialog[open]'))) trazerParaFrente();
+    }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+  } else {
+    // Sem popover: devolve o cursor nativo enquanto houver um modal aberto.
+    new MutationObserver(() => {
+      document.documentElement.classList.toggle('com-cursor', !document.querySelector('dialog[open]'));
+    }).observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true });
+  }
+
   const anel = cursor.querySelector('.cursor__anel');
   const ponto = cursor.querySelector('.cursor__ponto');
   const rotulo = cursor.querySelector('.cursor__rotulo');
