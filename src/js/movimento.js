@@ -67,6 +67,46 @@ function heroTitulo(pronto) {
   pronto.then(() => tl.play());
 }
 
+// Hero da home: as duas linhas do título seguem o ponteiro em profundidades
+// diferentes e, ao rolar, se afastam (uma para cada lado) enquanto o hero sai.
+function heroInteracao() {
+  const hero = document.querySelector('.hero');
+  const linhas = hero?.querySelectorAll('.hero__linha');
+  if (!hero || linhas?.length !== 2) return;
+  const [cima, baixo] = linhas;
+
+  if (window.matchMedia('(pointer: fine)').matches) {
+    const qx1 = gsap.quickTo(cima, 'x', { duration: 1.2, ease: 'power3.out' });
+    const qy1 = gsap.quickTo(cima, 'y', { duration: 1.2, ease: 'power3.out' });
+    const qx2 = gsap.quickTo(baixo, 'x', { duration: 1.6, ease: 'power3.out' });
+    const qy2 = gsap.quickTo(baixo, 'y', { duration: 1.6, ease: 'power3.out' });
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      qx1(nx * -18);
+      qy1(ny * -10);
+      qx2(nx * 30);
+      qy2(ny * 14);
+    });
+    hero.addEventListener('pointerleave', () => {
+      qx1(0);
+      qy1(0);
+      qx2(0);
+      qy2(0);
+    });
+  }
+
+  const sai = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
+  gsap.to(cima, { xPercent: -14, ease: 'none', scrollTrigger: sai });
+  gsap.to(baixo, { xPercent: 18, ease: 'none', scrollTrigger: sai });
+  gsap.to(hero.querySelectorAll('.hero__topo, .hero__rodape, .hero__selo'), {
+    opacity: 0,
+    ease: 'none',
+    scrollTrigger: { trigger: hero, start: 'top top', end: '45% top', scrub: true },
+  });
+}
+
 // Títulos de seção: linhas sobem de trás de uma máscara.
 function titulosSecao() {
   document.querySelectorAll('main h2:not(.sr-only), main .titulo-revela').forEach((h) => {
@@ -247,6 +287,7 @@ export function iniciarMovimento(pronto = Promise.resolve()) {
     document.documentElement.classList.add('com-movimento');
     const pararLenis = iniciarLenis();
     heroTitulo(pronto);
+    heroInteracao();
     titulosSecao();
     imagens();
     parallax();

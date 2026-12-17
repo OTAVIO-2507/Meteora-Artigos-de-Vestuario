@@ -10,6 +10,7 @@ export function iniciarCarrossel() {
   const legendas = [...raiz.querySelectorAll('[data-legenda]')];
   const contador = raiz.querySelector('[data-contador]');
   const pausa = raiz.querySelector('[data-pausa]');
+  const passos = [...raiz.querySelectorAll('[data-ir]')];
   const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
   const total = slides.length;
   let atual = 0;
@@ -33,15 +34,44 @@ export function iniciarCarrossel() {
       slide.setAttribute('aria-hidden', String(!ativo));
     });
     legendas.forEach((legenda, i) => legenda.classList.toggle('is-ativo', i === atual));
-    if (contador) contador.textContent = `${atual + 1}/${total}`;
+    passos.forEach((passo, i) => {
+      passo.classList.toggle('is-ativo', i === atual);
+      passo.classList.toggle('is-visto', i < atual);
+      passo.setAttribute('aria-current', i === atual ? 'true' : 'false');
+    });
+    if (contador) contador.textContent = String(atual + 1).padStart(2, '0');
+  }
+
+  // A barra do passo ativo enche em INTERVALO ms (animação CSS). Toda vez que o
+  // relógio recomeça, a animação recomeça junto, para as duas andarem iguais.
+  raiz.style.setProperty('--intervalo', `${INTERVALO}ms`);
+  function reiniciarBarra() {
+    const barra = passos[atual]?.querySelector('.hero__passo-barra');
+    if (!barra) return;
+    barra.style.animation = 'none';
+    void barra.offsetWidth;
+    barra.style.animation = '';
   }
 
   function agendar() {
     clearInterval(timer);
     timer = null;
-    if (pausadoPeloUsuario || pausadoTemporario || total < 2) return;
-    timer = setInterval(() => mostrar(atual + 1), INTERVALO);
+    const parado = pausadoPeloUsuario || pausadoTemporario || total < 2;
+    raiz.classList.toggle('is-pausado', parado);
+    if (parado) return;
+    reiniciarBarra();
+    timer = setInterval(() => {
+      mostrar(atual + 1);
+      reiniciarBarra();
+    }, INTERVALO);
   }
+
+  passos.forEach((passo) =>
+    passo.addEventListener('click', () => {
+      mostrar(Number(passo.dataset.ir));
+      agendar();
+    }),
+  );
 
   function atualizarBotaoPausa() {
     if (!pausa) return;
@@ -81,8 +111,11 @@ export function iniciarCarrossel() {
     pausadoTemporario = false;
     agendar();
   };
-  raiz.addEventListener('mouseenter', pausarTemp);
-  raiz.addEventListener('mouseleave', retomarTemp);
+  // Só os controles pausam no hover: o hero ocupa a tela toda, e pausar com o
+  // mouse em qualquer ponto dele faria a troca automática quase nunca andar.
+  const zona = raiz.querySelector('.hero__rodape') ?? raiz;
+  zona.addEventListener('mouseenter', pausarTemp);
+  zona.addEventListener('mouseleave', retomarTemp);
   raiz.addEventListener('focusin', pausarTemp);
   raiz.addEventListener('focusout', (e) => {
     if (!raiz.contains(e.relatedTarget)) retomarTemp();
