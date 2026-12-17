@@ -71,10 +71,26 @@ export function iniciarQuickview() {
     m.append(b);
   });
 
+  function maiorDoSrcset(foto) {
+    const lista = (foto.currentSrc.includes('.avif') ? foto.closest('picture')?.querySelector('source')?.srcset : foto.srcset) || '';
+    const url = lista.split(',').pop()?.trim().split(/\s+/)[0];
+    return url ? new URL(url, document.baseURI).href : '';
+  }
+
   function preencher(card) {
     const foto = card.querySelector('.produto__midia img');
     img.src = foto.currentSrc || foto.src;
     img.alt = foto.alt;
+    // O card pode ter carregado a versão pequena do srcset: começa com ela (já está
+    // em cache, o Flip não pisca) e troca pela maior quando ela chegar.
+    const maior = maiorDoSrcset(foto);
+    if (maior && maior !== img.src) {
+      const pre = new Image();
+      pre.onload = () => {
+        if (img.alt === foto.alt) img.src = maior;
+      };
+      pre.src = maior;
+    }
     $('[data-qv-nome]').textContent = card.querySelector('h3')?.textContent.trim() ?? '';
     $('[data-qv-preco]').textContent = card.querySelector('.preco')?.textContent.trim() ?? '';
     $('[data-qv-desc]').textContent = card.querySelector('.produto__desc')?.textContent.trim() ?? '';

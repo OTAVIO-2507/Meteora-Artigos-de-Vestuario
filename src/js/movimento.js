@@ -166,7 +166,7 @@ function header() {
 // Manifesto: palavras acendem de 0.2 a 1 conforme o scroll.
 function manifesto() {
   document.querySelectorAll('[data-manifesto]').forEach((texto) => {
-    const split = SplitText.create(texto, { type: 'words' });
+    const split = SplitText.create(texto, { type: 'words', aria: 'hidden' });
     gsap.fromTo(
       split.words,
       { opacity: 0.18 },
@@ -196,6 +196,50 @@ function wordmark() {
   });
 }
 
+// "Bombando": no desktop a seção fica presa e os cards correm na horizontal
+// conforme o scroll. No celular é uma fileira arrastável com scroll-snap (CSS).
+function bombandoHorizontal() {
+  const trilho = document.querySelector('.bombando');
+  const secao = trilho?.closest('section');
+  if (!trilho || !secao) return undefined;
+  secao.classList.add('is-horizontal');
+  // O título vira a primeira "coluna" da fileira.
+  const titulo = secao.querySelector('.titulo-secao');
+  const lugarOriginal = titulo?.nextSibling;
+  if (titulo) trilho.prepend(titulo);
+  const barra = secao.querySelector('[data-bombando-barra]');
+  const distancia = () => trilho.scrollWidth - trilho.parentElement.clientWidth;
+  const tween = gsap.to(trilho, {
+    x: () => -distancia(),
+    ease: 'none',
+    scrollTrigger: {
+      trigger: secao,
+      start: 'top top',
+      end: () => `+=${distancia()}`,
+      pin: true,
+      scrub: 0.6,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => barra && gsap.set(barra, { scaleX: self.progress }),
+    },
+  });
+  // Cada card gira levemente conforme passa, para dar profundidade.
+  gsap.utils.toArray(trilho.querySelectorAll('.produto')).forEach((card) => {
+    gsap.fromTo(
+      card.querySelector('.produto__midia'),
+      { rotate: 2 },
+      {
+        rotate: -2,
+        ease: 'none',
+        scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true },
+      },
+    );
+  });
+  return () => {
+    secao.classList.remove('is-horizontal');
+    if (titulo && lugarOriginal) lugarOriginal.parentNode.insertBefore(titulo, lugarOriginal);
+  };
+}
+
 export function iniciarMovimento(pronto = Promise.resolve()) {
   const mm = gsap.matchMedia();
 
@@ -217,6 +261,8 @@ export function iniciarMovimento(pronto = Promise.resolve()) {
       document.documentElement.classList.remove('com-movimento');
     };
   });
+
+  mm.add('(min-width: 64em) and (prefers-reduced-motion: no-preference)', () => bombandoHorizontal());
 
   return mm;
 }

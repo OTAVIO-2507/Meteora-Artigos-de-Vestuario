@@ -6,11 +6,56 @@
     <title>Lojas · Meteora</title>
     <meta name="description" content="Lojas físicas da Meteora: endereços, horários e telefones das unidades Shopping 1, Shopping 2 e Rua Central.">
     <meta name="theme-color" content="#0b0b0d">
+    <link rel="canonical" href="https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/Lojas.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Meteora">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Lojas · Meteora">
+    <meta property="og:description" content="Lojas físicas da Meteora: endereços, horários e telefones das unidades Shopping 1, Shopping 2 e Rua Central.">
+    <meta property="og:url" content="https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/Lojas.html">
+    <meta property="og:image" content="https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Modelo caminhando com roupas da Meteora">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
     <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <script type="module" src="/src/js/main.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ClothingStore",
+            "name": "Meteora · Shopping 1",
+            "description": "Moda e acessórios exclusivos no Shopping 1.",
+            "address": { "@type": "PostalAddress", "streetAddress": "Rua Exemplo, 123", "addressCountry": "BR" },
+            "telephone": "+55 11 1234-5678",
+            "openingHours": "Mo-Su 10:00-20:00",
+            "url": "https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/Lojas.html"
+          },
+          {
+            "@type": "ClothingStore",
+            "name": "Meteora · Shopping 2",
+            "description": "Roupas femininas e acessórios modernos no Shopping 2.",
+            "address": { "@type": "PostalAddress", "streetAddress": "Avenida Exemplo, 456", "addressCountry": "BR" },
+            "telephone": "+55 11 9876-5432",
+            "openingHours": "Mo-Su 10:00-22:00",
+            "url": "https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/Lojas.html"
+          },
+          {
+            "@type": "ClothingStore",
+            "name": "Meteora · Rua Central",
+            "address": { "@type": "PostalAddress", "streetAddress": "Rua Central, 789", "addressCountry": "BR" },
+            "telephone": "+55 11 2345-6789",
+            "openingHours": "Mo-Su 09:00-18:00",
+            "url": "https://otavio-2507.github.io/Meteora-Artigos-de-Vestuario/Lojas.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -29,7 +74,7 @@
       <section class="secao" style="padding-top:0" aria-label="Lista de lojas">
         <div class="wrap">
           <ol class="lojas" role="list">
-            <li class="loja">
+            <li class="loja" data-horario="10:00-20:00">
               <div class="loja__info">
                 <p class="loja__numero">01</p>
                 <h2>Shopping 1</h2>
@@ -43,12 +88,12 @@
               </div>
               <div class="loja__midia">
                 <picture>
-                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-1.avif">
-                  <img src="/src/assets/img/lojas/loja-1.webp" width="1200" height="800" alt="Interior da loja à noite, com paredes de concreto, araras de aço preto e uma linha de neon verde-limão no teto." loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-1-720.avif 720w, /src/assets/img/lojas/loja-1.avif 1200w" sizes="(min-width: 64em) 45vw, 92vw">
+                  <img src="/src/assets/img/lojas/loja-1.webp" srcset="/src/assets/img/lojas/loja-1-720.webp 720w, /src/assets/img/lojas/loja-1.webp 1200w" sizes="(min-width: 64em) 45vw, 92vw" width="1200" height="800" alt="Interior da loja à noite, com paredes de concreto, araras de aço preto e uma linha de neon verde-limão no teto." loading="lazy" decoding="async">
                 </picture>
               </div>
             </li>
-            <li class="loja">
+            <li class="loja" data-horario="10:00-22:00">
               <div class="loja__info">
                 <p class="loja__numero">02</p>
                 <h2>Shopping 2</h2>
@@ -62,12 +107,12 @@
               </div>
               <div class="loja__midia">
                 <picture>
-                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-2.avif">
-                  <img src="/src/assets/img/lojas/loja-2.webp" width="1200" height="800" alt="Fachada da loja à noite, com vitrine de vidro iluminada, moldura de concreto e neon verde-limão sobre a entrada." loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-2-720.avif 720w, /src/assets/img/lojas/loja-2.avif 1200w" sizes="(min-width: 64em) 45vw, 92vw">
+                  <img src="/src/assets/img/lojas/loja-2.webp" srcset="/src/assets/img/lojas/loja-2-720.webp 720w, /src/assets/img/lojas/loja-2.webp 1200w" sizes="(min-width: 64em) 45vw, 92vw" width="1200" height="800" alt="Fachada da loja à noite, com vitrine de vidro iluminada, moldura de concreto e neon verde-limão sobre a entrada." loading="lazy" decoding="async">
                 </picture>
               </div>
             </li>
-            <li class="loja">
+            <li class="loja" data-horario="09:00-18:00">
               <div class="loja__info">
                 <p class="loja__numero">03</p>
                 <h2>Rua Central</h2>
@@ -81,8 +126,8 @@
               </div>
               <div class="loja__midia">
                 <picture>
-                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-3.avif">
-                  <img src="/src/assets/img/lojas/loja-3.webp" width="1200" height="800" alt="Canto do provador com espelho alto de moldura preta, banco de concreto e peças dobradas, iluminado por neon verde-limão." loading="lazy" decoding="async">
+                  <source type="image/avif" srcset="/src/assets/img/lojas/loja-3-720.avif 720w, /src/assets/img/lojas/loja-3.avif 1200w" sizes="(min-width: 64em) 45vw, 92vw">
+                  <img src="/src/assets/img/lojas/loja-3.webp" srcset="/src/assets/img/lojas/loja-3-720.webp 720w, /src/assets/img/lojas/loja-3.webp 1200w" sizes="(min-width: 64em) 45vw, 92vw" width="1200" height="800" alt="Canto do provador com espelho alto de moldura preta, banco de concreto e peças dobradas, iluminado por neon verde-limão." loading="lazy" decoding="async">
                 </picture>
               </div>
             </li>

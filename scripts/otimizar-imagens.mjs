@@ -16,11 +16,12 @@ const hero = [
 ];
 
 // Fotos de catálogo geradas para a marca (originais em JPG, ao lado das saídas).
-// [pasta, nomes, largura final]. Uma largura só, já pensada para telas 2x.
+// [pasta, nomes, largura final, larguras menores para o srcset]. A largura final
+// fica com o nome simples (tenis.webp); as menores ganham sufixo (tenis-360.webp).
 const catalogo = [
-  ['produtos', ['tenis', 'camiseta', 'calca', 'oculos', 'bolsa', 'jaqueta-vintage', 'casaco-inverno', 'regata-old'], 720],
-  ['categorias', ['camisetas', 'bolsas', 'calcados', 'calcas', 'casacos', 'oculos'], 480],
-  ['lojas', ['loja-1', 'loja-2', 'loja-3'], 1200],
+  ['produtos', ['tenis', 'camiseta', 'calca', 'oculos', 'bolsa', 'jaqueta-vintage', 'casaco-inverno', 'regata-old'], 720, [360]],
+  ['categorias', ['camisetas', 'bolsas', 'calcados', 'calcas', 'casacos', 'oculos'], 480, []],
+  ['lojas', ['loja-1', 'loja-2', 'loja-3'], 1200, [720]],
 ];
 
 // Banner da página de Promoções (16:9), em duas larguras para o srcset.
@@ -60,13 +61,23 @@ for (const h of hero) {
 
 if (so) process.exit(0);
 
-for (const [pasta, nomes, largura] of catalogo) {
+for (const [pasta, nomes, largura, menores] of catalogo) {
   for (const nome of nomes) {
-    const base = sharp(`${OUT}/${pasta}/${nome}.jpg`).resize({ width: largura });
-    await salvar(base, `${OUT}/${pasta}/${nome}`);
+    const original = `${OUT}/${pasta}/${nome}.jpg`;
+    await salvar(sharp(original).resize({ width: largura }), `${OUT}/${pasta}/${nome}`);
+    for (const w of menores) {
+      await salvar(sharp(original).resize({ width: w }), `${OUT}/${pasta}/${nome}-${w}`);
+    }
   }
 }
 
 for (const w of promo.larguras) {
   await salvar(sharp(promo.src).resize({ width: w }), `${OUT}/promocoes/promo-hero-${w}`);
 }
+
+// Imagem de compartilhamento (Open Graph), 1200×630, a partir da primeira foto do hero.
+await sharp(hero[0].src)
+  .resize({ width: 1200, height: 630, fit: 'cover', position: 'right' })
+  .jpeg({ quality: 82, mozjpeg: true })
+  .toFile('public/og.jpg');
+console.log('ok public/og.jpg');
