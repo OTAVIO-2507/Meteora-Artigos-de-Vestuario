@@ -2,11 +2,15 @@
 
 /* =========== HOME =========== */
 
-/* Hero / carrossel */
+/* Hero / carrossel
+   Título dimensionado pela altura da tela (nunca passa por baixo do header),
+   faixa superior com índice e número do slide, rodapé fino com passos que
+   enchem no ritmo da troca, e o selo "Ver o drop 07" solto no canto. */
 .hero {
+  --hero-h: max(36rem, calc(100svh - var(--header-h)));
   position: relative;
-  height: max(34rem, calc(100svh - var(--header-h)));
-  max-height: 60rem;
+  height: var(--hero-h);
+  max-height: 64rem;
   overflow: hidden;
   background: var(--ink);
 }
@@ -46,19 +50,55 @@
   transform: scale(1);
 }
 
+/* Escurece embaixo (título e rodapé) e um pouco em cima (faixa superior). */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgb(11 11 13 / 0.92) 0%, rgb(11 11 13 / 0.25) 45%, transparent 70%);
+  background:
+    linear-gradient(to top, rgb(11 11 13 / 0.9) 0%, rgb(11 11 13 / 0.35) 38%, transparent 62%),
+    linear-gradient(to bottom, rgb(11 11 13 / 0.55) 0%, transparent 18%);
+}
+
+.hero__topo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+  pointer-events: none;
+}
+
+.hero__topo-wrap {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero__numero {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 2rem + 3vw, 5.5rem);
+  font-style: italic;
+  line-height: 0.8;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__numero small {
+  margin-left: 0.15em;
+  font-size: 0.36em;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
 .hero__conteudo {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
-  padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  padding-bottom: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);
   pointer-events: none;
 }
 
@@ -67,8 +107,10 @@
   pointer-events: auto;
 }
 
+/* Cabe na altura: as duas linhas somam ~1,55 × o tamanho da fonte, e sobram
+   ~16rem para a faixa superior e o rodapé. */
 .hero__titulo {
-  font-size: var(--fs-hero);
+  font-size: clamp(4rem, min(16vw, calc((var(--hero-h) - 17rem) / 1.55)), 18rem);
   font-stretch: 62%;
   font-weight: 850;
   line-height: 0.8;
@@ -76,46 +118,48 @@
   text-transform: uppercase;
 }
 
-.hero__titulo span {
+.hero__linha {
   display: block;
+  width: max-content;
+  will-change: transform;
 }
 
 .hero__titulo .serif {
-  margin-top: -0.06em;
-  padding-left: 0.04em;
-  font-size: 0.86em;
-  line-height: 0.9;
+  margin-top: -0.04em;
+  margin-left: 0.9em;
+  font-size: 0.82em;
+  line-height: 0.92;
   color: var(--volt);
 }
 
 .hero__rodape {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  padding-top: 1.25rem;
+  align-items: center;
+  gap: 1rem 2.5rem;
+  margin-top: clamp(1rem, 0.75rem + 1vw, 1.75rem);
+  padding-top: 1rem;
   border-top: 1px solid var(--line-forte);
 }
 
 .hero__legendas {
   display: grid;
-  max-width: 24rem;
+  flex: 1 1 18rem;
+  max-width: 26rem;
 }
 
 .hero__legenda {
   grid-area: 1 / 1;
-  font-size: var(--fs-body);
+  font-size: var(--fs-small);
   line-height: 1.4;
   color: var(--bone);
   opacity: 0;
-  transition: opacity 600ms ease;
+  transform: translateY(0.5rem);
+  transition: opacity 600ms ease, transform 700ms var(--ease-meteor);
 }
 
 .hero__legenda strong {
-  display: block;
-  margin-bottom: 0.15rem;
+  margin-right: 0.5rem;
   font-family: var(--font-serif);
   font-size: 1.35em;
   font-style: italic;
@@ -125,6 +169,7 @@
 
 .hero__legenda.is-ativo {
   opacity: 1;
+  transform: none;
 }
 
 .hero__controles {
@@ -133,35 +178,97 @@
   gap: 0.25rem;
 }
 
-@media (min-width: 64em) {
-  .hero__controles {
-    margin-left: auto;
+/* Passos: três barras com número; a ativa enche no ritmo da troca. */
+.hero__passos {
+  display: flex;
+  gap: 0.75rem;
+  margin-right: 0.75rem;
+}
+
+.hero__passo {
+  display: grid;
+  gap: 0.5rem;
+  width: clamp(3.5rem, 2rem + 4vw, 7rem);
+  padding-block: 0.5rem;
+  text-align: left;
+  color: var(--muted);
+  transition: color var(--t-micro);
+}
+
+.hero__passo:hover,
+.hero__passo.is-ativo {
+  color: var(--bone);
+}
+
+.hero__passo-rotulo {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.hero__passo-barra {
+  position: relative;
+  display: block;
+  height: 2px;
+  background: var(--line-forte);
+  overflow: hidden;
+}
+
+.hero__passo-barra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--volt);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero__passo.is-visto .hero__passo-barra::after {
+  transform: scaleX(1);
+  background: var(--bone);
+}
+
+.hero__passo.is-ativo .hero__passo-barra::after {
+  animation: passo var(--intervalo, 6s) linear forwards;
+}
+
+.hero.is-pausado .hero__passo.is-ativo .hero__passo-barra::after {
+  animation-play-state: paused;
+}
+
+@keyframes passo {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__passo.is-ativo .hero__passo-barra::after {
+    animation: none;
+    transform: scaleX(1);
   }
 }
 
 .hero__controle {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border: 1px solid var(--line-forte);
   border-radius: 50%;
   background: rgb(11 11 13 / 0.4);
   transition: border-color var(--t-micro), color var(--t-micro);
 }
 
+.hero__controle .icone {
+  width: 1rem;
+  height: 1rem;
+}
+
 .hero__controle:hover {
   border-color: var(--volt);
   color: var(--volt);
-}
-
-.hero__contador {
-  min-width: 4.5rem;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  font-style: italic;
-  line-height: 1;
-  text-align: center;
 }
 
 .hero__controle .icone--play {
@@ -174,6 +281,68 @@
 
 .hero__controle[aria-pressed="true"] .icone--pausa {
   display: none;
+}
+
+/* O selo fica solto à direita, metade por cima da linha do rodapé. */
+.hero .hero__selo {
+  position: absolute;
+  right: var(--margem);
+  bottom: calc(clamp(1.25rem, 1rem + 1.2vw, 2.25rem) + 3.5rem);
+  z-index: 3;
+}
+
+@media (min-width: 64em) {
+  .hero__rodape {
+    flex-wrap: nowrap;
+    padding-right: clamp(9rem, 8rem + 4vw, 13rem);
+  }
+
+  .hero__controles {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 63.99em) {
+  .hero .hero__selo {
+    --btn-altura: 3rem;
+    width: 7rem;
+    top: -8.5rem;
+    bottom: auto;
+  }
+
+  .hero__numero {
+    display: none;
+  }
+
+  .hero__titulo {
+    font-size: clamp(4rem, 23vw, 10rem);
+  }
+
+  .hero__titulo .serif {
+    margin-left: 0.4em;
+  }
+
+  .hero__controle:not([data-pausa]) {
+    display: none;
+  }
+
+  .hero__passos {
+    flex: 1;
+  }
+
+  .hero__passos li,
+  .hero__passo {
+    flex: 1;
+    width: auto;
+  }
+
+  .hero__controles {
+    flex: 1 1 100%;
+  }
+
+  .hero__promo {
+    display: none;
+  }
 }
 
 .hero__cta {
