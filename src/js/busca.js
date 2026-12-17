@@ -80,8 +80,19 @@ export function iniciarBusca() {
     else links[i - 1].focus();
   });
 
-  // Fecha ao escolher um resultado na própria página (âncora).
-  lista.addEventListener('click', () => dialog.close());
+  // Ao escolher um resultado: se o produto está nesta página, abre o painel
+  // dele aqui mesmo; senão segue o link e a página de Novidades abre o painel.
+  lista.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    const id = new URL(link.href).hash.slice(1);
+    dialog.close();
+    if (document.getElementById(id)?.matches('[data-produto]')) {
+      e.preventDefault();
+      history.replaceState(null, '', `#${id}`);
+      document.dispatchEvent(new CustomEvent('meteora:ver-produto', { detail: { id } }));
+    }
+  });
 
   document.querySelectorAll('[data-abrir-busca]').forEach((btn) =>
     btn.addEventListener('click', () => {

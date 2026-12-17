@@ -19,6 +19,11 @@ import { iniciarBotoes } from './botoes.js';
 
 // Cada módulo verifica se os elementos dele existem na página antes de agir,
 // então o mesmo script serve para todas as páginas sem gerar erros.
+// Carregou certo: libera uma nova recarga de recuperação no próximo deploy.
+try {
+  sessionStorage.removeItem('meteora:recarregou');
+} catch {}
+
 iniciarHeader();
 iniciarLikes();
 iniciarCarrossel();

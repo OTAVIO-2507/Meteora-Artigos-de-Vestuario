@@ -170,6 +170,22 @@ export function iniciarQuickview() {
     document.dispatchEvent(new CustomEvent('meteora:adicionar', { detail: { card, tamanho, origem } }));
   });
 
+  // Abre o produto pedido pela busca: pelo endereço (#p-...) ao chegar na
+  // página, ou por evento quando o resultado está na própria página.
+  function abrirPorId(id) {
+    const card = id && document.getElementById(id);
+    if (!card || !cards.includes(card)) return;
+    if (dialog.open) dialog.close();
+    card.scrollIntoView({ block: 'center' });
+    // Espera um quadro para o card estar no lugar antes do Flip.
+    requestAnimationFrame(() => abrir(card, card.querySelector('.produto__abrir')));
+  }
+  document.addEventListener('meteora:ver-produto', (e) => abrirPorId(e.detail?.id));
+  window.addEventListener('hashchange', () => abrirPorId(location.hash.slice(1)));
+  if (location.hash.startsWith('#p-')) {
+    window.addEventListener('load', () => setTimeout(() => abrirPorId(location.hash.slice(1)), 300), { once: true });
+  }
+
   // Inclinação leve da foto seguindo o mouse (efeito 2.5D).
   if (window.matchMedia('(pointer: fine)').matches && !semMovimento()) {
     const rx = gsap.quickTo(img, 'rotationX', { duration: 0.6, ease: 'power3.out' });
