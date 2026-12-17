@@ -30,7 +30,6 @@ body {
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.55;
-  font-stretch: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;

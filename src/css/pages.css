@@ -50,55 +50,61 @@
   transform: scale(1);
 }
 
-/* Escurece embaixo (título e rodapé) e um pouco em cima (faixa superior). */
+/* Escurece embaixo (título e rodapé) e em cima (meta). */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to top, rgb(11 11 13 / 0.9) 0%, rgb(11 11 13 / 0.35) 38%, transparent 62%),
-    linear-gradient(to bottom, rgb(11 11 13 / 0.55) 0%, transparent 18%);
+    linear-gradient(to top, rgb(11 11 13 / 0.78) 0%, rgb(11 11 13 / 0.2) 40%, transparent 58%),
+    linear-gradient(to bottom, rgb(11 11 13 / 0.55) 0%, transparent 22%);
 }
 
+/* Faixa de informações no alto, em quatro colunas, texto pequeno. */
 .hero__topo {
   position: absolute;
   inset: 0 0 auto;
   z-index: 3;
-  padding-top: clamp(1.25rem, 1rem + 1vw, 2rem);
-  pointer-events: none;
+  padding-top: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);
 }
 
-.hero__topo-wrap {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+.hero__meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: rgb(242 240 234 / 0.72);
 }
 
-.hero__numero {
+.hero__meta strong {
   display: flex;
-  align-items: flex-start;
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 2rem + 3vw, 5.5rem);
-  font-style: italic;
-  line-height: 0.8;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
   color: var(--bone);
-  font-variant-numeric: tabular-nums;
 }
 
-.hero__numero small {
-  margin-left: 0.15em;
-  font-size: 0.36em;
-  line-height: 1.2;
-  color: var(--muted);
+.hero__meta-fim {
+  text-align: right;
+}
+
+.hero__meta-fim strong {
+  justify-content: flex-end;
+}
+
+.hero__ponto {
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--volt);
 }
 
 .hero__conteudo {
   position: absolute;
   inset: auto 0 0;
   z-index: 2;
-  padding-bottom: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);
+  padding-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
   pointer-events: none;
 }
 
@@ -107,64 +113,41 @@
   pointer-events: auto;
 }
 
-/* Cabe na altura: as duas linhas somam ~1,55 × o tamanho da fonte, e sobram
-   ~16rem para a faixa superior e o rodapé. */
+/* Uma palavra, enorme, cabendo na largura e na altura. */
 .hero__titulo {
-  font-size: clamp(4rem, min(16vw, calc((var(--hero-h) - 17rem) / 1.55)), 18rem);
-  font-stretch: 62%;
-  font-weight: 850;
+  margin-left: -0.06em;
+  font-size: clamp(4.5rem, min(16.5vw, calc((var(--hero-h) - 14rem) * 1.05)), 18rem);
+  font-weight: 600;
   line-height: 0.8;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
+  letter-spacing: -0.075em;
 }
 
 .hero__linha {
   display: block;
   width: max-content;
+  padding-right: 0.1em;
   will-change: transform;
 }
 
-.hero__titulo .serif {
-  margin-top: -0.04em;
-  margin-left: 0.9em;
-  font-size: 0.82em;
-  line-height: 0.92;
-  color: var(--volt);
-}
-
 .hero__rodape {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem 2.5rem;
-  margin-top: clamp(1rem, 0.75rem + 1vw, 1.75rem);
-  padding-top: 1rem;
-  border-top: 1px solid var(--line-forte);
+  gap: 1rem var(--gutter);
+  margin-top: clamp(1rem, 0.5rem + 1.2vw, 2rem);
+  font-size: var(--fs-small);
 }
 
 .hero__legendas {
   display: grid;
-  flex: 1 1 18rem;
-  max-width: 26rem;
 }
 
 .hero__legenda {
   grid-area: 1 / 1;
-  font-size: var(--fs-small);
-  line-height: 1.4;
   color: var(--bone);
   opacity: 0;
-  transform: translateY(0.5rem);
+  transform: translateY(0.4rem);
   transition: opacity 600ms ease, transform 700ms var(--ease-meteor);
-}
-
-.hero__legenda strong {
-  margin-right: 0.5rem;
-  font-family: var(--font-serif);
-  font-size: 1.35em;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--volt);
 }
 
 .hero__legenda.is-ativo {
@@ -175,44 +158,27 @@
 .hero__controles {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.75rem;
+  color: rgb(242 240 234 / 0.72);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Passos: três barras com número; a ativa enche no ritmo da troca. */
 .hero__passos {
   display: flex;
-  gap: 0.75rem;
-  margin-right: 0.75rem;
+  gap: 0.5rem;
 }
 
 .hero__passo {
-  display: grid;
-  gap: 0.5rem;
-  width: clamp(3.5rem, 2rem + 4vw, 7rem);
-  padding-block: 0.5rem;
-  text-align: left;
-  color: var(--muted);
-  transition: color var(--t-micro);
-}
-
-.hero__passo:hover,
-.hero__passo.is-ativo {
-  color: var(--bone);
-}
-
-.hero__passo-rotulo {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-style: italic;
-  line-height: 1;
+  display: block;
+  width: clamp(2.5rem, 1.5rem + 2.5vw, 4.5rem);
+  padding-block: 0.75rem;
 }
 
 .hero__passo-barra {
   position: relative;
   display: block;
-  height: 2px;
-  background: var(--line-forte);
-  overflow: hidden;
+  height: 1px;
+  background: rgb(242 240 234 / 0.3);
 }
 
 .hero__passo-barra::after {
@@ -222,6 +188,10 @@
   background: var(--volt);
   transform: scaleX(0);
   transform-origin: left;
+}
+
+.hero__passo:hover .hero__passo-barra {
+  background: rgb(242 240 234 / 0.6);
 }
 
 .hero__passo.is-visto .hero__passo-barra::after {
@@ -253,22 +223,20 @@
 .hero__controle {
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--line-forte);
-  border-radius: 50%;
-  background: rgb(11 11 13 / 0.4);
-  transition: border-color var(--t-micro), color var(--t-micro);
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.25rem;
+  color: rgb(242 240 234 / 0.72);
+  transition: color var(--t-micro);
 }
 
 .hero__controle .icone {
-  width: 1rem;
-  height: 1rem;
+  width: 0.95rem;
+  height: 0.95rem;
 }
 
 .hero__controle:hover {
-  border-color: var(--volt);
-  color: var(--volt);
+  color: var(--bone);
 }
 
 .hero__controle .icone--play {
@@ -283,47 +251,61 @@
   display: none;
 }
 
-/* O selo fica solto à direita, metade por cima da linha do rodapé. */
-.hero .hero__selo {
-  position: absolute;
-  right: var(--margem);
-  bottom: calc(clamp(1.25rem, 1rem + 1.2vw, 2.25rem) + 3.5rem);
-  z-index: 3;
+.hero__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
 }
 
-@media (min-width: 64em) {
-  .hero__rodape {
-    flex-wrap: nowrap;
-    padding-right: clamp(9rem, 8rem + 4vw, 13rem);
-  }
+/* Link de texto com sublinhado que se refaz da esquerda no hover. */
+.hero__link {
+  position: relative;
+  padding-bottom: 0.2rem;
+  font-weight: 500;
+  color: var(--bone);
+  text-decoration: none;
+}
 
-  .hero__controles {
-    margin-left: auto;
-  }
+.hero__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transition: transform 500ms var(--ease-meteor);
+}
+
+.hero__link:hover::after {
+  transform: scaleX(0);
+}
+
+.hero__link:hover {
+  color: var(--volt);
 }
 
 @media (max-width: 63.99em) {
-  .hero .hero__selo {
-    --btn-altura: 3rem;
-    width: 7rem;
-    top: -8.5rem;
-    bottom: auto;
+  .hero__meta {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .hero__numero {
+  .hero__meta > :nth-child(2),
+  .hero__meta > :nth-child(3) {
     display: none;
   }
 
   .hero__titulo {
-    font-size: clamp(4rem, 23vw, 10rem);
+    font-size: clamp(4.5rem, 22vw, 11rem);
   }
 
-  .hero__titulo .serif {
-    margin-left: 0.4em;
+  .hero__rodape {
+    grid-template-columns: 1fr;
   }
 
-  .hero__controle:not([data-pausa]) {
-    display: none;
+  .hero__controles {
+    order: 3;
   }
 
   .hero__passos {
@@ -336,12 +318,8 @@
     width: auto;
   }
 
-  .hero__controles {
-    flex: 1 1 100%;
-  }
-
-  .hero__promo {
-    display: none;
+  .hero__links {
+    justify-content: flex-start;
   }
 }
 
@@ -393,9 +371,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
   font-weight: 800;
-  font-stretch: var(--largura-display);
   line-height: 1;
-  text-transform: uppercase;
 }
 
 .categoria__nome .icone {
@@ -476,7 +452,6 @@
 .facilidade__numero {
   font-family: var(--font-serif);
   font-size: 2.5rem;
-  font-style: italic;
   line-height: 1;
   color: var(--violet);
 }
@@ -484,9 +459,7 @@
 .facilidade h3 {
   font-size: clamp(2rem, 1rem + 2.6vw, 3.25rem);
   font-weight: 800;
-  font-stretch: var(--largura-display);
   line-height: 0.9;
-  text-transform: uppercase;
 }
 
 .facilidade p {
@@ -510,7 +483,6 @@
 .hero-texto__titulo {
   font-size: clamp(3.5rem, 1rem + 11vw, 12.5rem);
   line-height: 0.82;
-  text-transform: uppercase;
   margin-block: 1.5rem;
 }
 
@@ -649,9 +621,7 @@
 
 .hero-promo__titulo {
   font-size: clamp(4rem, 1rem + 14vw, 17rem);
-  font-stretch: 62%;
   line-height: 0.8;
-  text-transform: uppercase;
   margin-block: 1.5rem 3rem;
 }
 
@@ -687,7 +657,6 @@
   gap: 0.35rem;
   font-family: var(--font-display);
   font-weight: 800;
-  font-stretch: 62%;
   font-variant-numeric: tabular-nums;
   line-height: 0.85;
 }
@@ -706,8 +675,6 @@
   font-family: var(--font-serif);
   font-size: 1rem;
   font-weight: 400;
-  font-stretch: normal;
-  font-style: italic;
   color: var(--muted);
 }
 
@@ -775,9 +742,7 @@
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
   font-weight: 850;
-  font-stretch: 62%;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -787,10 +752,8 @@
 }
 
 .fita__trilho em {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-stretch: normal;
-  text-transform: none;
+  font-style: normal;
+  font-weight: 300;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -821,9 +784,7 @@
 .ticket h3 {
   font-size: clamp(2.25rem, 1rem + 3.2vw, 4rem);
   font-weight: 800;
-  font-stretch: var(--largura-display);
   line-height: 0.88;
-  text-transform: uppercase;
 }
 
 .ticket h3 .serif {
@@ -851,7 +812,6 @@
 
 .ticket--cupom h3 {
   font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
-  font-stretch: 80%;
 }
 
 .ticket__corpo {
@@ -872,7 +832,6 @@
   font-family: var(--font-display);
   font-size: clamp(7rem, 4rem + 13vw, 17rem);
   font-weight: 900;
-  font-stretch: 62%;
   line-height: 0.78;
   letter-spacing: -0.02em;
 }
@@ -904,7 +863,6 @@
 .ticket__canhoto-rotulo {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-style: italic;
 }
 
 .ticket--cupom .cupom {
@@ -916,10 +874,9 @@
   border: 2px solid var(--ink);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
-  font-weight: 850;
-  font-stretch: 62%;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.25rem, 0.8rem + 1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .ticket__dica {
@@ -1163,8 +1120,7 @@
 .selo__anel text {
   font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
-  font-stretch: 80%;
+  font-weight: 600;
   text-transform: uppercase;
   fill: currentColor;
 }
@@ -1173,7 +1129,6 @@
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem);
   font-weight: 900;
-  font-stretch: 62%;
   line-height: 1;
 }
 
@@ -1203,7 +1158,6 @@
 .loja__numero {
   font-family: var(--font-serif);
   font-size: 2.5rem;
-  font-style: italic;
   line-height: 1;
   color: var(--volt);
 }
@@ -1305,7 +1259,6 @@
   font-family: var(--font-display);
   font-size: clamp(5rem, 3rem + 7vw, 10rem);
   font-weight: 900;
-  font-stretch: 62%;
   line-height: 0.75;
   color: var(--volt);
   font-variant-numeric: tabular-nums;
@@ -1399,7 +1352,6 @@
   font-family: var(--font-display);
   font-size: clamp(7rem, 4rem + 9vw, 14rem);
   font-weight: 900;
-  font-stretch: 62%;
   line-height: 0.72;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--bone);
@@ -1408,7 +1360,6 @@
 .lojas__quadro-nome {
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
-  font-style: italic;
   color: var(--volt);
 }
 
@@ -1483,7 +1434,6 @@
 
 .erro__numero {
   font-size: clamp(10rem, 50vw, 44rem);
-  font-stretch: 62%;
   line-height: 0.8;
   color: transparent;
   -webkit-text-stroke: 1px var(--line-forte);
@@ -1500,7 +1450,6 @@
 
 .erro__titulo {
   font-size: clamp(2.75rem, 1rem + 6vw, 6.5rem);
-  text-transform: uppercase;
 }
 
 .erro__meteoro {

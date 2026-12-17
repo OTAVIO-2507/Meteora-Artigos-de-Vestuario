@@ -1,20 +1,11 @@
-/* Fontes auto-hospedadas (subconjunto latino, woff2).
-   Archivo variável cobre do condensado ao expandido (font-stretch 62–125%),
-   então uma família só faz os títulos de pôster e o texto corrido.
-   Instrument Serif itálica entra como contraste editorial, em poucas palavras. */
+/* Fonte auto-hospedada (subconjunto latino, woff2).
+   Uma família só: Inter Tight variável. O contraste vem do peso e do tamanho
+   (títulos enormes em 600 com espaçamento apertado, apoio em 300–400),
+   não de uma segunda fonte. */
 @font-face {
-  font-family: "Archivo";
-  src: url("/fonts/archivo-latin-standard-normal.woff2") format("woff2-variations");
+  font-family: "Inter Tight";
+  src: url("/fonts/inter-tight-latin-wght-normal.woff2") format("woff2-variations");
   font-weight: 100 900;
-  font-stretch: 62% 125%;
   font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Instrument Serif";
-  src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }

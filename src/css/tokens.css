@@ -11,11 +11,13 @@
   --line: rgb(242 240 234 / 0.12);
   --line-forte: rgb(242 240 234 / 0.28);
 
-  /* Tipografia: uma família variável (Archivo) + uma itálica editorial */
-  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", "Times New Roman", serif;
-  --largura-display: 68%;
+  /* Tipografia: uma família variável (Inter Tight) */
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif;
+  /* Mantido como nome para os destaques: mesma família, peso leve. */
+  --font-serif: var(--font-display);
+  --largura-display: 100%;
+  --tracking-display: -0.055em;
 
   --fs-meta: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
   --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
