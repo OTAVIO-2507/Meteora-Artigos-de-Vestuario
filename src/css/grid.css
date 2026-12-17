@@ -1,0 +1,47 @@
+/* Grid próprio: 4 colunas no celular, 8 no tablet, 12 no desktop. */
+.wrap {
+  width: 100%;
+  padding-inline: var(--margem);
+  margin-inline: auto;
+  max-width: 120rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: calc(var(--gutter) * 1.5);
+}
+
+.grid > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* Régua: linhas finas marcando as colunas (decorativo). */
+.regua {
+  position: relative;
+  isolation: isolate;
+}
+
+.regua::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--margem);
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line) 0 1px,
+    transparent 1px calc((100% + var(--gutter)) / var(--colunas))
+  );
+}
+
+.secao {
+  padding-block: var(--secao);
+}
+
+.secao--bone {
+  background: var(--bone);
+  color: var(--ink);
+}

@@ -1,0 +1,16 @@
+import '../css/main.css';
+import { iniciarHeader } from './header.js';
+import { iniciarLikes } from './likes.js';
+import { iniciarCarrossel } from './carrossel.js';
+import { iniciarFiltros } from './filtros.js';
+import { iniciarFormularios } from './formularios.js';
+import { iniciarCupons } from './cupons.js';
+
+// Cada módulo verifica se os elementos dele existem na página antes de agir,
+// então o mesmo script serve para todas as páginas sem gerar erros.
+iniciarHeader();
+iniciarLikes();
+iniciarCarrossel();
+iniciarFiltros();
+iniciarFormularios();
+iniciarCupons();
