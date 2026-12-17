@@ -621,9 +621,9 @@
 
 .erro__meteoro {
   position: absolute;
-  top: 18%;
+  top: 4%;
   right: -10%;
-  width: 70%;
+  width: 55%;
   height: 2px;
   background: linear-gradient(90deg, var(--volt), transparent);
   transform: rotate(-24deg);
