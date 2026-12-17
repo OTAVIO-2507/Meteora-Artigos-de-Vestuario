@@ -51,6 +51,7 @@ Algumas escolhas que não são óbvias pelo código:
 | GSAP (ScrollTrigger, SplitText, Flip) | Revelações no scroll, títulos por letra, filtros animados |
 | Lenis | Scroll suave sincronizado com o GSAP |
 | View Transitions | Transição entre páginas, sem tela branca |
+| WebGL (shader próprio) | Hero que reage ao mouse e ao scroll, troca de slides com dissolve |
 | Vite | Servidor de desenvolvimento e build multipágina |
 | sharp | Geração das imagens em AVIF e WebP (`npm run images`) |
 | GitHub Actions | Build e deploy no GitHub Pages |

@@ -60,6 +60,21 @@ html.lenis {
   }
 }
 
+/* ---------- Hero em WebGL ---------- */
+.hero__gl {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* As fotos continuam no HTML (texto alternativo), só ficam invisíveis. */
+.hero.is-gl .hero__slide picture {
+  opacity: 0;
+}
+
 /* ---------- Manifesto ---------- */
 .manifesto {
   padding-block: clamp(5rem, 3rem + 8vw, 11rem);
@@ -315,5 +330,190 @@ html.com-preloader body {
 @media (pointer: coarse) {
   .cursor {
     display: none;
+  }
+}
+
+/* ---------- Visualização rápida ---------- */
+.produto__abrir {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.produto__abrir:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: -4px;
+}
+
+/* Badge e número ficam acima do botão, mas deixam o clique passar. */
+.produto__midia .badge,
+.produto__numero {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.quickview {
+  width: min(100% - 2rem, 70rem);
+  max-height: min(100dvh - 2rem, 52rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--raio);
+  background: var(--ink-2);
+  color: var(--bone);
+  overflow: hidden;
+}
+
+.quickview__painel {
+  display: grid;
+  max-height: inherit;
+  overflow-y: auto;
+}
+
+@media (min-width: 48em) {
+  .quickview__painel {
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+}
+
+.quickview__midia {
+  aspect-ratio: 4 / 5;
+  max-height: 52rem;
+  background: var(--ink);
+  perspective: 900px;
+}
+
+.quickview__midia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quickview__info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+  overflow-y: auto;
+}
+
+.quickview__fechar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bone);
+}
+
+.quickview__fechar:hover {
+  border-color: var(--volt);
+  color: var(--volt);
+}
+
+.quickview__titulo {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.5rem + 2.5vw, 4rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.quickview__preco {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.quickview__desc {
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.quickview__tamanhos {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.quickview__tamanhos legend {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--volt);
+}
+
+.quickview__opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quickview__tamanho input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.quickview__tamanho span {
+  display: grid;
+  place-items: center;
+  min-width: 3rem;
+  height: 3rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.quickview__tamanho:hover span {
+  border-color: var(--bone);
+}
+
+.quickview__tamanho input:checked + span {
+  background: var(--volt);
+  border-color: var(--volt);
+  color: var(--ink);
+}
+
+.quickview__tamanho input:focus-visible + span {
+  outline: 2px solid var(--volt);
+  outline-offset: 3px;
+}
+
+.quickview__adicionar {
+  align-self: flex-start;
+  margin-top: 0.75rem;
+}
+
+.quickview__nota {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.quickview[open] {
+  animation: quickview-entra 400ms var(--ease-meteor);
+}
+
+@keyframes quickview-entra {
+  from {
+    opacity: 0;
   }
 }

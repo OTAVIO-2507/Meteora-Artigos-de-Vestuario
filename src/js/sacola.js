@@ -98,16 +98,17 @@ export function iniciarSacola() {
     render();
   }
 
-  function adicionar(card) {
-    const id = card.dataset.produto;
+  function adicionar(card, tamanho = '') {
+    const id = tamanho ? `${card.dataset.produto}-${tamanho}` : card.dataset.produto;
     const existente = itens.find((it) => it.id === id);
     if (existente) {
       existente.qtd += 1;
     } else {
       const img = card.querySelector('img');
+      const nome = card.querySelector('h3')?.textContent.trim() ?? card.dataset.produto;
       itens.push({
         id,
-        nome: card.querySelector('h3')?.textContent.trim() ?? id,
+        nome: tamanho ? `${nome} · ${tamanho}` : nome,
         valor: Number(card.dataset.valor),
         img: img?.currentSrc || img?.src || '',
         qtd: 1,
@@ -140,6 +141,13 @@ export function iniciarSacola() {
       abrir(btn);
     }),
   );
+
+  // A visualização rápida pede para adicionar com o tamanho escolhido.
+  document.addEventListener('meteora:adicionar', (e) => {
+    const { card, tamanho, origem } = e.detail;
+    adicionar(card, tamanho);
+    abrir(origem);
+  });
 
   lista.addEventListener('click', (e) => {
     const li = e.target.closest('.sacola__item');
