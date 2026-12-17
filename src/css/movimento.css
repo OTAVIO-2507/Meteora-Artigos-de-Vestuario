@@ -1,0 +1,319 @@
+/* ---------- Movimento: Lenis, cursor, preloader, transições ---------- */
+
+/* Lenis cuida do scroll suave; o smooth nativo atrapalharia. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* SplitText: máscaras de linha/letra não podem cortar descendentes do itálico. */
+.hero__titulo [class*="-mask"],
+.hero-promo__titulo [class*="-mask"] {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* O wordmark do rodapé não pode quebrar quando vira letras separadas. */
+.footer__wordmark {
+  white-space: nowrap;
+}
+
+/* Header some ao descer e volta ao subir. */
+.header {
+  transition: transform 450ms var(--ease-meteor);
+}
+
+.header.is-oculto {
+  transform: translateY(-100%);
+}
+
+/* Faixa verde controlada pelo GSAP. */
+.marquee__trilho.is-gsap {
+  animation: none;
+}
+
+/* ---------- Hero: troca de slide por cortina ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__slide {
+    opacity: 1;
+    z-index: 0;
+    clip-path: inset(0 0 0 100%);
+    transition:
+      clip-path 0s linear 1.2s,
+      visibility 0s linear 1.2s;
+  }
+
+  .hero__slide.is-ativo {
+    z-index: 1;
+    clip-path: inset(0 0 0 0);
+    transition:
+      clip-path 1.2s var(--ease-meteor),
+      visibility 0s linear 0s;
+  }
+}
+
+/* ---------- Manifesto ---------- */
+.manifesto {
+  padding-block: clamp(5rem, 3rem + 8vw, 11rem);
+}
+
+.manifesto__texto {
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1rem + 5vw, 6.5rem);
+  font-weight: 800;
+  font-stretch: 68%;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+
+.manifesto__texto .serif {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--volt);
+}
+
+/* ---------- Cursor ---------- */
+html.com-cursor,
+html.com-cursor a,
+html.com-cursor button,
+html.com-cursor label,
+html.com-cursor summary {
+  cursor: none;
+}
+
+html.com-cursor input,
+html.com-cursor textarea,
+html.com-cursor select {
+  cursor: auto;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.cursor.is-visivel {
+  opacity: 1;
+}
+
+.cursor.is-oculto {
+  opacity: 0;
+}
+
+.cursor__ponto,
+.cursor__anel {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cursor__ponto {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--volt);
+}
+
+.cursor__anel {
+  width: 0;
+  height: 0;
+}
+
+/* O círculo é um pseudo-elemento que escala, para não animar width/height. */
+.cursor__anel::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgb(242 240 234 / 0.5);
+  border-radius: 50%;
+  transition:
+    transform 350ms var(--ease-meteor),
+    background-color 250ms ease,
+    border-color 250ms ease;
+}
+
+.cursor.is-link .cursor__anel::before {
+  transform: scale(1.5);
+  border-color: var(--volt);
+}
+
+.cursor.is-pressionado .cursor__anel::before {
+  transform: scale(0.8);
+}
+
+.cursor.is-rotulo .cursor__anel::before {
+  transform: scale(2.2);
+  background: var(--volt);
+  border-color: var(--volt);
+}
+
+.cursor.is-rotulo .cursor__ponto {
+  opacity: 0;
+}
+
+.cursor__rotulo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms ease,
+    transform 350ms var(--ease-impact);
+}
+
+.cursor.is-rotulo .cursor__rotulo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- Preloader ---------- */
+.preloader {
+  display: none;
+}
+
+html.com-preloader .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: block;
+  overflow: hidden;
+}
+
+html.com-preloader body {
+  overflow: hidden;
+}
+
+.preloader__painel {
+  position: absolute;
+  inset: -10%;
+  background: var(--ink);
+}
+
+/* A tela "racha" ao longo da diagonal do rastro. */
+.preloader__painel--a {
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 0 62%);
+}
+
+.preloader__painel--b {
+  clip-path: polygon(0 62%, 100% 38%, 100% 100%, 0 100%);
+}
+
+.preloader__rastro {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: 2px;
+  background: var(--volt);
+  box-shadow: 0 0 18px 2px rgb(218 255 1 / 0.6);
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+}
+
+.preloader__conteudo {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--bone);
+}
+
+.preloader__linha {
+  overflow: hidden;
+}
+
+.preloader__texto {
+  display: block;
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+}
+
+.preloader__linha--numero .preloader__texto {
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 3rem + 16vw, 18rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Transições entre páginas (View Transitions) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+.logo {
+  view-transition-name: logo;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 500ms var(--ease-meteor) both sair-pagina;
+  }
+
+  ::view-transition-new(root) {
+    animation: 800ms var(--ease-meteor) both entrar-pagina;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes sair-pagina {
+  to {
+    opacity: 0.4;
+    transform: translateY(-4%) scale(0.98);
+  }
+}
+
+/* A página nova entra por uma diagonal, como o rastro do meteoro. */
+@keyframes entrar-pagina {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+  }
+  60% {
+    clip-path: polygon(0 0, 70% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor {
+    display: none;
+  }
+}

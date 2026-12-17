@@ -17,6 +17,13 @@ export function iniciarCarrossel() {
   let pausadoPeloUsuario = menosMovimento.matches;
   let pausadoTemporario = false;
 
+  // Depois que a página carrega, busca as outras fotos para a troca não
+  // revelar um slide vazio.
+  const carregarResto = () =>
+    slides.forEach((s) => s.querySelectorAll('img[loading="lazy"]').forEach((img) => (img.loading = 'eager')));
+  if (document.readyState === 'complete') carregarResto();
+  else window.addEventListener('load', carregarResto, { once: true });
+
 
   function mostrar(indice) {
     atual = (indice + total) % total;

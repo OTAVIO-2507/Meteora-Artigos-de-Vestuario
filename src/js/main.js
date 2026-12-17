@@ -8,6 +8,9 @@ import { iniciarCupons } from './cupons.js';
 import { iniciarSacola } from './sacola.js';
 import { iniciarBusca } from './busca.js';
 import { iniciarRelogio } from './relogio.js';
+import { iniciarMovimento } from './movimento.js';
+import { iniciarPreloader } from './preloader.js';
+import { iniciarCursor } from './cursor.js';
 
 // Cada módulo verifica se os elementos dele existem na página antes de agir,
 // então o mesmo script serve para todas as páginas sem gerar erros.
@@ -20,3 +23,8 @@ iniciarCupons();
 iniciarSacola();
 iniciarBusca();
 iniciarRelogio();
+
+// Movimento por último: mede a página já montada pelos módulos acima.
+const pronto = iniciarPreloader();
+iniciarMovimento(pronto);
+iniciarCursor();

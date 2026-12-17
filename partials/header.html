@@ -1,4 +1,21 @@
-<header class="header" data-header>
+<script>
+      // Preloader só na primeira visita da sessão e sem "reduzir movimento".
+      try {
+        if (!sessionStorage.getItem('meteora:visto') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('com-preloader');
+        }
+      } catch (e) {}
+    </script>
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__painel preloader__painel--a"></div>
+      <div class="preloader__painel preloader__painel--b"></div>
+      <span class="preloader__rastro"></span>
+      <div class="preloader__conteudo">
+        <p class="preloader__linha"><span class="preloader__texto serif">Carregando o drop 07</span></p>
+        <p class="preloader__linha preloader__linha--numero"><span class="preloader__texto" data-preloader-num>000</span></p>
+      </div>
+    </div>
+    <header class="header" data-header>
       <div class="wrap header__barra">
         <a class="logo" href="index.html" aria-label="Meteora, página inicial">Meteora<span class="logo__rastro" aria-hidden="true"></span></a>
         <div class="header__painel" id="menu-principal">
