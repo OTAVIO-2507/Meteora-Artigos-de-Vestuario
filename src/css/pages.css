@@ -495,6 +495,143 @@
   color: var(--violet);
 }
 
+/* Contagem regressiva do hero */
+.hero-promo__acoes {
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.contagem__rotulo {
+  margin-bottom: 0.5rem;
+  color: var(--bone);
+  font-size: var(--fs-small);
+}
+
+.contagem__rotulo .serif {
+  color: var(--volt);
+  font-size: 1.2em;
+}
+
+.contagem__relogio {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.85;
+}
+
+.contagem__bloco {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.contagem__num {
+  display: block;
+  font-size: clamp(3rem, 2rem + 3.5vw, 5.5rem);
+}
+
+.contagem__unidade {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  font-stretch: normal;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.contagem__sep {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  color: var(--violet);
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Faixas cruzadas entre o hero e os cupons */
+.fitas {
+  position: relative;
+  height: clamp(7rem, 5rem + 6vw, 11rem);
+  margin-block: calc(clamp(2.5rem, 2rem + 2vw, 4rem) * -1) 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.fita {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 50%;
+  padding-block: 0.65rem 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.45);
+}
+
+.fita--volt {
+  background: var(--volt);
+  color: var(--ink);
+  transform: translateY(-50%) rotate(-3.5deg);
+  z-index: 1;
+}
+
+.fita--violeta {
+  background: var(--violet);
+  color: var(--ink);
+  transform: translateY(-50%) rotate(2.5deg);
+}
+
+.fita__trilho {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.fita--violeta .fita__trilho {
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+.fita__trilho span {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fita__trilho span::after {
+  content: "✦";
+  font-size: 0.6em;
+}
+
+.fita__trilho em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fita__trilho,
+  .contagem__sep {
+    animation: none;
+  }
+}
+
+/* Cupons: um ingresso grande com canhoto destacável e dois cartões ao lado */
 .tickets {
   display: grid;
   gap: var(--gutter);
@@ -506,9 +643,10 @@
   gap: 1rem;
   align-content: start;
   padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-  border: 1px dashed var(--line-forte);
   border-radius: var(--raio);
   background: var(--ink-2);
+  overflow: hidden;
+  transition: transform 500ms var(--ease-meteor);
 }
 
 .ticket h3 {
@@ -519,13 +657,113 @@
   text-transform: uppercase;
 }
 
+.ticket h3 .serif {
+  text-transform: none;
+}
+
 .ticket p {
   color: var(--muted);
 }
 
+.ticket--cupom {
+  --furo: 1.1rem;
+  padding: 0;
+  gap: 0;
+  align-content: stretch;
+  background: var(--bone);
+  color: var(--ink);
+}
+
+.ticket--cupom p,
+.ticket--cupom .indice,
+.ticket--cupom .indice em {
+  color: var(--ink);
+}
+
+.ticket--cupom h3 {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  font-stretch: 80%;
+}
+
+.ticket__corpo {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+}
+
+.ticket__corpo > p:last-child {
+  max-width: 34ch;
+}
+
+.ticket__numero {
+  display: flex;
+  align-items: flex-start;
+  margin-block: 0.5rem -0.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 4rem + 13vw, 17rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+
+.ticket__numero span:first-child {
+  font-size: 0.45em;
+  margin-top: 0.08em;
+}
+
+.ticket__numero .serif {
+  align-self: flex-end;
+  margin-left: 0.1em;
+  font-size: 0.3em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--violet);
+}
+
+.ticket__canhoto {
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  justify-items: start;
+  padding: 1.5rem clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  border-top: 2px dashed rgb(11 11 13 / 0.35);
+  background: var(--volt);
+}
+
+.ticket__canhoto-rotulo {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.ticket--cupom .cupom {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.9rem 1.1rem 0.8rem;
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  letter-spacing: 0.02em;
+}
+
+.ticket__dica {
+  font-size: var(--fs-small);
+}
+
+.ticket--cupom .cupom:hover {
+  background: var(--ink);
+  color: var(--volt);
+}
+
 .ticket--violeta {
   background: var(--violet);
-  border-color: transparent;
   color: var(--ink);
 }
 
@@ -536,48 +774,253 @@
   color: var(--ink);
 }
 
-.cupom {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--volt);
-  color: var(--volt);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
-  transition: background-color var(--t-micro), color var(--t-micro);
+.ticket--frete {
+  border: 1px solid var(--line-forte);
+  background: transparent;
 }
 
-.cupom:hover {
+.ticket--frete h3 .serif {
+  color: var(--volt);
+}
+
+/* Linha de "entrega": um ponto corre até o valor mínimo. */
+.ticket__trilho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ticket__trilho span {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--line-forte);
+}
+
+.ticket__trilho span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
   background: var(--volt);
-  color: var(--ink);
+  transform: translate(-50%, -50%);
+  animation: entrega 3.2s var(--ease-meteor) infinite;
+}
+
+.ticket__trilho b {
+  font-variant-numeric: tabular-nums;
+  color: var(--volt);
+}
+
+@keyframes entrega {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80%,
+  100% {
+    left: 100%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket__trilho span::after {
+    animation: none;
+    left: 100%;
+  }
+}
+
+@media (min-width: 48em) {
+  /* Os dois furos do picote, recortados da própria peça. */
+  .ticket--cupom {
+    --picote-x: 68%;
+    grid-template-columns: 68% 1fr;
+    -webkit-mask:
+      radial-gradient(circle at var(--picote-x, 100%) 0, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
+      radial-gradient(circle at var(--picote-x, 100%) 100%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle at var(--picote-x, 100%) 0, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) top / 100% 51% no-repeat,
+      radial-gradient(circle at var(--picote-x, 100%) 100%, transparent var(--furo), #000 calc(var(--furo) + 0.5px)) bottom / 100% 51% no-repeat;
+  }
+
+  .ticket__canhoto {
+    border-top: 0;
+    border-left: 2px dashed rgb(11 11 13 / 0.35);
+  }
 }
 
 @media (min-width: 64em) {
   .tickets {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+
+  .ticket--cupom {
+    grid-column: 1 / span 8;
+    grid-row: 1 / span 2;
+  }
+
+  .ticket--violeta,
+  .ticket--frete {
+    grid-column: 9 / -1;
+  }
+
+  .ticket--violeta {
+    transform: rotate(1.5deg) translateY(-0.5rem);
+  }
+
+  .ticket--violeta:hover {
+    transform: rotate(0) translateY(-0.5rem);
   }
 }
 
+/* Ofertas em layout editorial: alturas e larguras desencontradas */
 .ofertas > .produto {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 
 @media (min-width: 48em) {
   .ofertas > .produto {
     grid-column: span 4;
   }
-}
-
-@media (min-width: 64em) {
-  .ofertas > .produto {
-    grid-column: span 3;
-  }
 
   .ofertas > .produto:nth-child(even) {
-    margin-top: 4rem;
+    margin-top: 6rem;
+  }
+}
+
+/* Desktop: duas colunas livres (multi-coluna), cada card com largura e
+   deslocamento próprios, sem uma linha de grid prendendo a altura do vizinho. */
+@media (min-width: 64em) {
+  .ofertas {
+    display: block;
+    columns: 2;
+    column-gap: clamp(4rem, 8vw, 9rem);
+  }
+
+  .ofertas > .produto {
+    break-inside: avoid;
+    margin-bottom: clamp(4rem, 3rem + 3vw, 7rem);
+  }
+
+  .ofertas > .produto:nth-child(2) {
+    width: 78%;
+    margin-left: auto;
+    break-after: column;
+  }
+
+  .ofertas > .produto:nth-child(3) {
+    width: 72%;
+    margin-top: 12rem;
+  }
+
+  .ofertas > .produto:nth-child(4) {
+    width: 92%;
+    margin-left: auto;
+  }
+}
+
+.ofertas .produto__topo h3 {
+  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+}
+
+.ofertas .preco {
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+}
+
+/* Preço antigo riscado por uma linha que atravessa (animada em promocoes.js). */
+.preco del {
+  position: relative;
+}
+
+.preco.is-animado del {
+  text-decoration: none;
+}
+
+.preco.is-animado del::after {
+  content: "";
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  top: 52%;
+  height: 2px;
+  background: var(--violet);
+  transform: scaleX(var(--risco, 0)) rotate(-4deg);
+  transform-origin: left center;
+}
+
+/* Selo redondo de desconto, com texto girando em volta */
+.produto__midia:has(.selo) .badge {
+  display: none;
+}
+
+.selo {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(7rem, 6rem + 2vw, 8.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--volt);
+  color: var(--ink);
+  pointer-events: none;
+  transition: transform 600ms var(--ease-impact);
+}
+
+.produto:hover .selo {
+  transform: scale(1.08) rotate(-8deg);
+}
+
+.selo__anel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: girar 14s linear infinite;
+}
+
+.selo__anel text {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  font-stretch: 80%;
+  text-transform: uppercase;
+  fill: currentColor;
+}
+
+.selo__valor {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1.1rem + 0.9vw, 2rem);
+  font-weight: 900;
+  font-stretch: 62%;
+  line-height: 1;
+}
+
+.selo__valor small {
+  font-size: 0.55em;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selo__anel {
+    animation: none;
   }
 }
 

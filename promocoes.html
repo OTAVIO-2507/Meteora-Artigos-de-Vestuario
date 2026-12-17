@@ -40,34 +40,57 @@
           <p class="indice"><em>(03)</em> Outono, por tempo limitado</p>
           <h1 class="hero-promo__titulo"><span>Super</span> <span class="serif">promoções</span></h1>
           <p class="lead" style="color:var(--bone)">Descontos imperdíveis em toda a loja, só por tempo limitado. Aproveite enquanto duram.</p>
-          <div class="hero__cta">
+          <div class="hero__cta hero-promo__acoes">
             <a class="btn" href="#ofertas" data-magnetico>Ver ofertas <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+            <div class="contagem" data-contagem>
+              <p class="contagem__rotulo">O <span class="serif">compre 1, leve 2</span> acaba à meia-noite</p>
+              <p class="contagem__relogio" role="timer" aria-live="off">
+                <span class="contagem__bloco"><span class="contagem__num" data-h>00</span><span class="contagem__unidade">horas</span></span>
+                <span class="contagem__sep" aria-hidden="true">:</span>
+                <span class="contagem__bloco"><span class="contagem__num" data-m>00</span><span class="contagem__unidade">min</span></span>
+                <span class="contagem__sep" aria-hidden="true">:</span>
+                <span class="contagem__bloco"><span class="contagem__num" data-s>00</span><span class="contagem__unidade">seg</span></span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
+
+      <div class="fitas" aria-hidden="true">
+        <div class="fita fita--volt"><div class="fita__trilho"><span>OUTONO30</span><span><em>30% off</em> em tudo</span><span>Compre 1, leve 2</span><span>Frete grátis acima de R$ 200</span><span>OUTONO30</span><span><em>30% off</em> em tudo</span><span>Compre 1, leve 2</span><span>Frete grátis acima de R$ 200</span></div></div>
+        <div class="fita fita--violeta"><div class="fita__trilho"><span>Só esta semana</span><span><em>até 29% off</em></span><span>Estoque limitado</span><span>Só esta semana</span><span><em>até 29% off</em></span><span>Estoque limitado</span></div></div>
+      </div>
 
       <section class="secao" aria-labelledby="beneficios-titulo">
         <div class="wrap">
           <h2 id="beneficios-titulo" class="sr-only">Benefícios da promoção</h2>
           <ul class="tickets" role="list">
-            <li class="ticket">
-              <p class="indice"><em>01</em> Cupom</p>
-              <h3>30% em todo o site</h3>
-              <p>Use o código abaixo no fechamento da compra.</p>
-              <button class="cupom" type="button" data-cupom="OUTONO30">
-                <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span data-cupom-rotulo>OUTONO30</span><span class="sr-only"> (copiar código)</span>
-              </button>
-              <p class="sr-only" data-cupom-status role="status" aria-live="polite"></p>
+            <li class="ticket ticket--cupom">
+              <div class="ticket__corpo">
+                <p class="indice"><em>(01)</em> Cupom</p>
+                <p class="ticket__numero" aria-hidden="true">30<span>%</span><span class="serif">off</span></p>
+                <h3>30% em todo o site</h3>
+                <p>Use o código no fechamento da compra. Vale para tudo, inclusive para o que já está com desconto.</p>
+              </div>
+              <div class="ticket__canhoto">
+                <p class="ticket__canhoto-rotulo">Seu código</p>
+                <button class="cupom" type="button" data-cupom="OUTONO30">
+                  <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span data-cupom-rotulo>OUTONO30</span><span class="sr-only"> (copiar código)</span>
+                </button>
+                <p class="ticket__dica">Clique para copiar</p>
+                <p class="sr-only" data-cupom-status role="status" aria-live="polite"></p>
+              </div>
             </li>
             <li class="ticket ticket--violeta">
-              <p class="indice"><em>02</em> Só hoje</p>
-              <h3>Compre 1, leve 2</h3>
+              <p class="indice"><em>(02)</em> Só hoje</p>
+              <h3>Compre 1, <span class="serif">leve 2</span></h3>
               <p>Compre qualquer camiseta e ganhe outra de igual valor.</p>
             </li>
-            <li class="ticket">
-              <p class="indice"><em>03</em> Entrega</p>
-              <h3>Frete grátis</h3>
+            <li class="ticket ticket--frete">
+              <p class="indice"><em>(03)</em> Entrega</p>
+              <h3>Frete <span class="serif">grátis</span></h3>
               <p>Em compras acima de R$ 200, o frete é por nossa conta.</p>
+              <div class="ticket__trilho" aria-hidden="true"><span></span><b>R$ 200</b></div>
             </li>
           </ul>
         </div>
@@ -85,8 +108,8 @@
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
-                <source type="image/avif" srcset="/src/assets/img/produtos/camiseta-360.avif 360w, /src/assets/img/produtos/camiseta.avif 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw">
-                <img src="/src/assets/img/produtos/camiseta.webp" srcset="/src/assets/img/produtos/camiseta-360.webp 360w, /src/assets/img/produtos/camiseta.webp 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw" width="720" height="900" alt="Camiseta de algodão pesado verde-limão neon, flutuando sobre fundo preto." loading="lazy" decoding="async">
+                <source type="image/avif" srcset="/src/assets/img/produtos/camiseta-360.avif 360w, /src/assets/img/produtos/camiseta.avif 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw">
+                <img src="/src/assets/img/produtos/camiseta.webp" srcset="/src/assets/img/produtos/camiseta-360.webp 360w, /src/assets/img/produtos/camiseta.webp 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw" width="720" height="900" alt="Camiseta de algodão pesado verde-limão neon, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 01</span>
             </div>
@@ -107,8 +130,8 @@
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
-                <source type="image/avif" srcset="/src/assets/img/produtos/calca-360.avif 360w, /src/assets/img/produtos/calca.avif 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw">
-                <img src="/src/assets/img/produtos/calca.webp" srcset="/src/assets/img/produtos/calca-360.webp 360w, /src/assets/img/produtos/calca.webp 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw" width="720" height="900" alt="Calça wide leg de linho bege, cintura alta com pregas, flutuando sobre fundo preto." loading="lazy" decoding="async">
+                <source type="image/avif" srcset="/src/assets/img/produtos/calca-360.avif 360w, /src/assets/img/produtos/calca.avif 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw">
+                <img src="/src/assets/img/produtos/calca.webp" srcset="/src/assets/img/produtos/calca-360.webp 360w, /src/assets/img/produtos/calca.webp 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw" width="720" height="900" alt="Calça wide leg de linho bege, cintura alta com pregas, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 02</span>
             </div>
@@ -129,8 +152,8 @@
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
-                <source type="image/avif" srcset="/src/assets/img/produtos/tenis-360.avif 360w, /src/assets/img/produtos/tenis.avif 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw">
-                <img src="/src/assets/img/produtos/tenis.webp" srcset="/src/assets/img/produtos/tenis-360.webp 360w, /src/assets/img/produtos/tenis.webp 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw" width="720" height="900" alt="Tênis branco de trilha com solado grosso, cadarço vermelho e detalhes em verde-limão, flutuando sobre fundo preto." loading="lazy" decoding="async">
+                <source type="image/avif" srcset="/src/assets/img/produtos/tenis-360.avif 360w, /src/assets/img/produtos/tenis.avif 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw">
+                <img src="/src/assets/img/produtos/tenis.webp" srcset="/src/assets/img/produtos/tenis-360.webp 360w, /src/assets/img/produtos/tenis.webp 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw" width="720" height="900" alt="Tênis branco de trilha com solado grosso, cadarço vermelho e detalhes em verde-limão, flutuando sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 03</span>
             </div>
@@ -151,8 +174,8 @@
             <div class="produto__midia">
               <span class="badge badge--violeta">Promoção</span>
               <picture>
-                <source type="image/avif" srcset="/src/assets/img/produtos/oculos-360.avif 360w, /src/assets/img/produtos/oculos.avif 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw">
-                <img src="/src/assets/img/produtos/oculos.webp" srcset="/src/assets/img/produtos/oculos-360.webp 360w, /src/assets/img/produtos/oculos.webp 720w" sizes="(min-width: 64em) 24vw, (min-width: 48em) 32vw, 46vw" width="720" height="900" alt="Óculos redondos de armação fina grafite e lentes escuras, sobre fundo preto." loading="lazy" decoding="async">
+                <source type="image/avif" srcset="/src/assets/img/produtos/oculos-360.avif 360w, /src/assets/img/produtos/oculos.avif 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw">
+                <img src="/src/assets/img/produtos/oculos.webp" srcset="/src/assets/img/produtos/oculos-360.webp 360w, /src/assets/img/produtos/oculos.webp 720w" sizes="(min-width: 64em) 36vw, (min-width: 48em) 46vw, 92vw" width="720" height="900" alt="Óculos redondos de armação fina grafite e lentes escuras, sobre fundo preto." loading="lazy" decoding="async">
               </picture>
               <span class="produto__numero" aria-hidden="true">Nº 04</span>
             </div>
