@@ -11,18 +11,18 @@
   --line: rgb(242 240 234 / 0.12);
   --line-forte: rgb(242 240 234 / 0.28);
 
-  /* Tipografia. Clash Display e Satoshi entram quando os arquivos .woff2
-     estiverem em public/fonts; até lá valem Space Grotesk e Manrope. */
-  --font-display: "Clash Display", "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Satoshi", "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Tipografia: uma família variável (Archivo) + uma itálica editorial */
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --largura-display: 68%;
 
-  --fs-mono: clamp(0.6875rem, 0.64rem + 0.2vw, 0.8125rem); /* 11 → 13 px */
+  --fs-meta: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
   --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --fs-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16 → 18 px */
   --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-  --fs-h2: clamp(2rem, 1.2rem + 3.6vw, 4.5rem);
-  --fs-hero: clamp(3.5rem, 14vw, 16rem);
+  --fs-h2: clamp(2.5rem, 1.2rem + 5.4vw, 6.5rem);
+  --fs-hero: clamp(4.5rem, 17vw, 19rem);
 
   /* Espaço e grid */
   --gutter: clamp(1rem, 0.6rem + 1.6vw, 2rem);

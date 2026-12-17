@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
-    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
@@ -20,8 +20,8 @@
       <section class="hero-texto">
         <span class="hero-texto__rastro" aria-hidden="true"></span>
         <div class="wrap">
-          <p class="mono eyebrow">Lançamentos · Edição 2025</p>
-          <h1 class="hero-texto__titulo">Novidades que <span class="destaque">brilham</span> no seu look</h1>
+          <p class="indice"><em>(02)</em> Lançamentos, edição 2025</p>
+          <h1 class="hero-texto__titulo">Novidades que <span class="serif destaque">brilham</span> no seu look</h1>
           <p class="lead">Peças exclusivas, cores vibrantes e conforto para todas as ocasiões. Explore a curadoria da Meteora.</p>
         </div>
       </section>
@@ -31,15 +31,15 @@
           <h2 id="catalogo-titulo" class="sr-only">Catálogo</h2>
           <div class="filtros" id="filtros">
             <div class="filtros__chips" role="group" aria-label="Filtrar por categoria">
-              <button class="chip mono" type="button" data-filter="*" aria-pressed="true">Tudo</button>
-              <button class="chip mono" type="button" data-filter="camisetas" aria-pressed="false">Camisetas</button>
-              <button class="chip mono" type="button" data-filter="calcas" aria-pressed="false">Calças</button>
-              <button class="chip mono" type="button" data-filter="calcados" aria-pressed="false">Calçados</button>
-              <button class="chip mono" type="button" data-filter="acessorios" aria-pressed="false">Acessórios</button>
-              <button class="chip mono" type="button" data-filter="casacos" aria-pressed="false">Casacos</button>
+              <button class="chip" type="button" data-filter="*" aria-pressed="true">Tudo</button>
+              <button class="chip" type="button" data-filter="camisetas" aria-pressed="false">Camisetas</button>
+              <button class="chip" type="button" data-filter="calcas" aria-pressed="false">Calças</button>
+              <button class="chip" type="button" data-filter="calcados" aria-pressed="false">Calçados</button>
+              <button class="chip" type="button" data-filter="acessorios" aria-pressed="false">Acessórios</button>
+              <button class="chip" type="button" data-filter="casacos" aria-pressed="false">Casacos</button>
             </div>
             <div class="campo-select">
-              <label class="mono" for="ordenar">Ordenar</label>
+              <label for="ordenar">Ordenar por</label>
               <select id="ordenar">
                 <option value="padrao">Padrão</option>
                 <option value="preco-asc">Preço: menor para maior</option>
@@ -49,21 +49,21 @@
             </div>
           </div>
           <div class="filtros__meta" style="padding-block:1.25rem">
-            <p class="filtros__contagem mono" data-contagem aria-live="polite">8 peças</p>
-            <p class="filtros__busca mono" data-busca-ativa hidden>
+            <p class="filtros__contagem meta" data-contagem aria-live="polite">8 peças</p>
+            <p class="filtros__busca meta" data-busca-ativa hidden>
               <span>Busca: “<span data-busca-termo></span>”</span>
-              <button class="link-seta" type="button" data-limpar-busca>Limpar busca</button>
+              <button class="link" type="button" data-limpar-busca>Limpar busca</button>
             </p>
           </div>
           <div class="grid" id="catalogo-grid">
           <article class="produto" data-produto="camiseta" id="p-camiseta" data-cat="camisetas" data-preco="70" data-novo="2025-10-15">
             <div class="produto__midia">
-              <span class="badge mono">Novo</span>
+              <span class="badge">Novo</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/camiseta.avif">
                 <img src="/src/assets/img/produtos/camiseta.webp" width="350" height="422" alt="Modelo de touca preta vestindo camiseta mostarda, encostado numa parede de concreto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">01/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 01</span>
             </div>
             <div class="produto__topo">
               <h3>Camiseta Conforto Neon</h3>
@@ -79,12 +79,12 @@
           </article>
           <article class="produto" data-produto="calca" id="p-calca" data-cat="calcas" data-preco="180" data-novo="2025-10-10">
             <div class="produto__midia">
-              <span class="badge mono">Drop</span>
+              <span class="badge">Drop</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/calca.avif">
                 <img src="/src/assets/img/produtos/calca.webp" width="350" height="422" alt="Modelo com calça wide leg bege clara e camisa marrom, num campo aberto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">02/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 02</span>
             </div>
             <div class="produto__topo">
               <h3>Calça Wide Leg Linho</h3>
@@ -100,12 +100,12 @@
           </article>
           <article class="produto" data-produto="tenis" id="p-tenis" data-cat="calcados" data-preco="250" data-novo="2025-09-25">
             <div class="produto__midia">
-              <span class="badge mono">Hype</span>
+              <span class="badge">Hype</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/tenis.avif">
                 <img src="/src/assets/img/produtos/tenis.webp" width="350" height="422" alt="Tênis branco de solado grosso, usado com meias brancas, sobre piso molhado." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">03/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 03</span>
             </div>
             <div class="produto__topo">
               <h3>Tênis Chunky V2</h3>
@@ -121,12 +121,12 @@
           </article>
           <article class="produto" data-produto="oculos" id="p-oculos" data-cat="acessorios" data-preco="120" data-novo="2025-10-21">
             <div class="produto__midia">
-              <span class="badge mono">Exclusivo</span>
+              <span class="badge">Exclusivo</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/oculos.avif">
                 <img src="/src/assets/img/produtos/oculos.webp" width="350" height="422" alt="Modelo de cabelo platinado usando óculos redondos de armação fina e camiseta branca." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">04/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 04</span>
             </div>
             <div class="produto__topo">
               <h3>Óculos Redondo Grafite</h3>
@@ -142,12 +142,12 @@
           </article>
           <article class="produto" data-produto="bolsa" id="p-bolsa" data-cat="acessorios" data-preco="120" data-novo="2025-10-18">
             <div class="produto__midia">
-              <span class="badge mono">Premium</span>
+              <span class="badge">Premium</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/bolsa.avif">
                 <img src="/src/assets/img/produtos/bolsa.webp" width="350" height="422" alt="Pessoa de casaco bege e calça preta segurando uma bolsa de couro caramelo." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">05/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 05</span>
             </div>
             <div class="produto__topo">
               <h3>Bolsa Coringa Camel</h3>
@@ -163,12 +163,12 @@
           </article>
           <article class="produto" data-produto="jaqueta" id="p-jaqueta" data-cat="casacos" data-preco="90" data-novo="2025-10-20">
             <div class="produto__midia">
-              <span class="badge mono">Color Pop</span>
+              <span class="badge">Color Pop</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/jaqueta-vintage.avif">
                 <img src="/src/assets/img/produtos/jaqueta-vintage.webp" width="473" height="591" alt="Modelo de óculos e coque com jaqueta jeans clara, sentada no chão segurando uma câmera." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">06/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 06</span>
             </div>
             <div class="produto__topo">
               <h3>Jaqueta Vintage</h3>
@@ -184,12 +184,12 @@
           </article>
           <article class="produto" data-produto="casaco" id="p-casaco" data-cat="casacos" data-preco="360" data-novo="2025-10-20">
             <div class="produto__midia">
-              <span class="badge mono">Kit inverno</span>
+              <span class="badge">Kit inverno</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/casaco-inverno.avif">
                 <img src="/src/assets/img/produtos/casaco-inverno.webp" width="564" height="705" alt="Modelo de óculos escuros e touca com casaco marrom de gola de pelúcia, sentado num banco." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">07/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 07</span>
             </div>
             <div class="produto__topo">
               <h3>Casaco de Inverno</h3>
@@ -205,12 +205,12 @@
           </article>
           <article class="produto" data-produto="regata" id="p-regata" data-cat="camisetas" data-preco="50" data-novo="2025-10-20">
             <div class="produto__midia">
-              <span class="badge mono">Lançamento</span>
+              <span class="badge">Lançamento</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/regata-old.avif">
                 <img src="/src/assets/img/produtos/regata-old.webp" width="417" height="626" alt="Modelo com regata branca, camisa aberta por cima e short caramelo." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">08/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 08</span>
             </div>
             <div class="produto__topo">
               <h3>Regata Old</h3>
@@ -232,16 +232,16 @@
       <section class="secao" aria-labelledby="newsletter-titulo">
         <div class="wrap newsletter">
           <div>
-            <p class="mono eyebrow">Lista VIP</p>
-            <h2 id="newsletter-titulo" class="newsletter__titulo">Ganhe <span class="destaque">10% OFF</span> na primeira compra</h2>
+            <p class="indice"><em>(★)</em> Lista VIP</p>
+            <h2 id="newsletter-titulo" class="newsletter__titulo">Ganhe 10% off na <span class="serif destaque">primeira</span> compra</h2>
           </div>
           <div>
             <p class="lead">Entre para a lista VIP e receba drops antecipados, promoções e conteúdos exclusivos.</p>
             <form class="form-linha" data-newsletter data-mensagem="Obrigado por se cadastrar! Seu cupom já está no seu e-mail." style="margin-top:1.5rem">
               <label class="sr-only" for="email-newsletter">Seu e-mail</label>
               <input class="campo-texto" id="email-newsletter" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
-              <button class="btn" type="submit">Quero meu desconto</button>
-              <p class="form-feedback mono" data-feedback role="status" aria-live="polite"></p>
+              <button class="btn" type="submit">Quero meu desconto <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+              <p class="form-feedback meta" data-feedback role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>

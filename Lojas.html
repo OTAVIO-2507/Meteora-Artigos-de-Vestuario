@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
-    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
@@ -20,8 +20,8 @@
       <section class="hero-texto">
         <span class="hero-texto__rastro" aria-hidden="true"></span>
         <div class="wrap">
-          <p class="mono eyebrow">03 endereços</p>
-          <h1 class="hero-texto__titulo">Nossas <span class="destaque">lojas</span></h1>
+          <p class="indice"><em>(04)</em> Três endereços</p>
+          <h1 class="hero-texto__titulo">Nossas <span class="serif destaque">lojas</span></h1>
           <p class="lead">Encontre a Meteora mais perto de você, com endereço, horário e contato de cada unidade.</p>
         </div>
       </section>
@@ -31,15 +31,15 @@
           <ol class="lojas" role="list">
             <li class="loja">
               <div class="loja__info">
-                <p class="loja__numero mono">01</p>
+                <p class="loja__numero">01</p>
                 <h2>Shopping 1</h2>
                 <p class="loja__desc">Localizada no Shopping 1, com diversos produtos de moda e acessórios exclusivos.</p>
                 <dl class="loja__dados">
-                  <div><dt class="mono">Endereço</dt><dd>Rua Exemplo, 123</dd></div>
-                  <div><dt class="mono">Horário</dt><dd>10:00 – 20:00</dd></div>
-                  <div><dt class="mono">Telefone</dt><dd><a href="tel:+551112345678">(11) 1234-5678</a></dd></div>
+                  <div><dt class="meta">Endereço</dt><dd>Rua Exemplo, 123</dd></div>
+                  <div><dt class="meta">Horário</dt><dd>10:00 – 20:00</dd></div>
+                  <div><dt class="meta">Telefone</dt><dd><a href="tel:+551112345678">(11) 1234-5678</a></dd></div>
                 </dl>
-                <a class="link-seta mono" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Exemplo%2C%20123" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Exemplo%2C%20123" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
               </div>
               <div class="loja__midia">
                 <picture>
@@ -50,15 +50,15 @@
             </li>
             <li class="loja">
               <div class="loja__info">
-                <p class="loja__numero mono">02</p>
+                <p class="loja__numero">02</p>
                 <h2>Shopping 2</h2>
                 <p class="loja__desc">Loja no Shopping 2, especializada em roupas femininas e acessórios modernos.</p>
                 <dl class="loja__dados">
-                  <div><dt class="mono">Endereço</dt><dd>Avenida Exemplo, 456</dd></div>
-                  <div><dt class="mono">Horário</dt><dd>10:00 – 22:00</dd></div>
-                  <div><dt class="mono">Telefone</dt><dd><a href="tel:+551198765432">(11) 9876-5432</a></dd></div>
+                  <div><dt class="meta">Endereço</dt><dd>Avenida Exemplo, 456</dd></div>
+                  <div><dt class="meta">Horário</dt><dd>10:00 – 22:00</dd></div>
+                  <div><dt class="meta">Telefone</dt><dd><a href="tel:+551198765432">(11) 9876-5432</a></dd></div>
                 </dl>
-                <a class="link-seta mono" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Exemplo%2C%20456" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Exemplo%2C%20456" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
               </div>
               <div class="loja__midia">
                 <picture>
@@ -69,15 +69,15 @@
             </li>
             <li class="loja">
               <div class="loja__info">
-                <p class="loja__numero mono">03</p>
+                <p class="loja__numero">03</p>
                 <h2>Rua Central</h2>
                 <p class="loja__desc">Nossa loja principal, na Rua Central, com toda a coleção em destaque.</p>
                 <dl class="loja__dados">
-                  <div><dt class="mono">Endereço</dt><dd>Rua Central, 789</dd></div>
-                  <div><dt class="mono">Horário</dt><dd>09:00 – 18:00</dd></div>
-                  <div><dt class="mono">Telefone</dt><dd><a href="tel:+551123456789">(11) 2345-6789</a></dd></div>
+                  <div><dt class="meta">Endereço</dt><dd>Rua Central, 789</dd></div>
+                  <div><dt class="meta">Horário</dt><dd>09:00 – 18:00</dd></div>
+                  <div><dt class="meta">Telefone</dt><dd><a href="tel:+551123456789">(11) 2345-6789</a></dd></div>
                 </dl>
-                <a class="link-seta mono" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Central%2C%20789" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Central%2C%20789" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre em nova aba)</span> <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
               </div>
               <div class="loja__midia">
                 <picture>

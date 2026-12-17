@@ -12,51 +12,46 @@
   stroke-linejoin: round;
 }
 
-/* ---------- Botões ---------- */
+/* ---------- Botões e links ---------- */
 .btn {
   --btn-bg: var(--volt);
   --btn-fg: var(--ink);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  min-height: 3rem;
-  padding: 0.85rem 1.5rem;
-  border: 1px solid var(--btn-bg);
-  border-radius: var(--raio);
+  justify-content: space-between;
+  gap: 2.5rem;
+  min-height: 3.25rem;
+  padding: 0.9rem 1.1rem 0.9rem 1.25rem;
+  border: 0;
+  border-radius: 0;
   background: var(--btn-bg);
   color: var(--btn-fg);
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 650;
+  font-stretch: 90%;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition:
-    background-color var(--t-micro) ease,
-    color var(--t-micro) ease,
-    border-color var(--t-micro) ease;
+  transition: background-color var(--t-micro) ease, color var(--t-micro) ease;
+}
+
+.btn .icone {
+  transition: transform 350ms var(--ease-meteor);
 }
 
 .btn:hover {
   --btn-bg: var(--bone);
 }
 
-.btn--contorno {
-  background: transparent;
-  color: var(--bone);
-  border-color: var(--line-forte);
-}
-
-.btn--contorno:hover {
-  border-color: var(--volt);
-  color: var(--volt);
+.btn:hover .icone {
+  transform: translateX(0.25rem) rotate(-45deg);
 }
 
 .btn--sm {
+  gap: 1.25rem;
   min-height: 2.5rem;
-  padding: 0.6rem 1rem;
+  padding: 0.6rem 0.8rem 0.6rem 0.9rem;
+  font-size: 0.875rem;
 }
 
 .secao--bone .btn {
@@ -68,20 +63,24 @@
   --btn-bg: var(--violet);
 }
 
-.link-seta {
+/* Link de texto sublinhado, para ações secundárias. */
+.link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5em;
+  gap: 0.45em;
+  padding-block: 0.3em;
   color: var(--bone);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-forte);
-  padding-bottom: 0.25em;
-  transition: color var(--t-micro), border-color var(--t-micro);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--line-forte);
+  transition: color var(--t-micro), text-decoration-color var(--t-micro);
 }
 
-.link-seta:hover {
+.link:hover {
   color: var(--volt);
-  border-color: var(--volt);
+  text-decoration-color: var(--volt);
 }
 
 /* ---------- Header ---------- */
@@ -90,7 +89,7 @@
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgb(11 11 13 / 0.82);
+  background: rgb(11 11 13 / 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -100,44 +99,57 @@
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: clamp(1.5rem, 1rem + 3vw, 4.5rem);
 }
 
 .logo {
+  position: relative;
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.15em;
+  align-items: center;
   font-family: var(--font-display);
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
+  font-size: 1.75rem;
+  font-weight: 850;
+  font-stretch: 62%;
+  letter-spacing: 0.01em;
+  line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
 }
 
-.logo__ponto {
-  width: 0.32em;
-  height: 0.32em;
-  border-radius: 50%;
+/* Rastro do meteoro: um traço volt inclinado sobre o "O" final. */
+.logo__rastro {
+  position: absolute;
+  top: 0.02em;
+  right: -0.34em;
+  width: 0.42em;
+  height: 2px;
   background: var(--volt);
-}
-
-.nav {
-  margin-inline: auto;
+  transform: rotate(-35deg);
+  transform-origin: left center;
 }
 
 .nav__lista {
   display: flex;
-  gap: 2rem;
+  gap: clamp(1.25rem, 0.5rem + 1.5vw, 2.25rem);
 }
 
 .nav__link {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.2rem;
   padding-block: 0.5rem;
   color: var(--muted);
+  font-weight: 550;
   text-decoration: none;
   transition: color var(--t-micro);
+}
+
+.nav__link sup {
+  font-size: 0.65em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transform: translateY(0.1em);
 }
 
 .nav__link:hover,
@@ -145,26 +157,20 @@
   color: var(--bone);
 }
 
-.nav__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.2rem;
-  height: 1px;
-  background: var(--volt);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--t-micro) var(--ease-meteor);
+.nav__link[aria-current="page"] sup {
+  color: var(--volt);
 }
 
-.nav__link:hover::after,
-.nav__link[aria-current="page"]::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.nav__link[aria-current="page"] .nav__texto {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.15em;
+  line-height: 1;
 }
 
 .busca {
+  margin-left: auto;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--line-forte);
@@ -208,6 +214,7 @@
   gap: 0.5rem;
   min-height: 2.75rem;
   margin-left: auto;
+  font-weight: 600;
 }
 
 @media (max-width: 63.99em) {
@@ -241,10 +248,6 @@
     transition-delay: 0s;
   }
 
-  .nav {
-    margin: 0;
-  }
-
   .nav__lista {
     flex-direction: column;
     gap: 0.25rem;
@@ -252,11 +255,19 @@
 
   .nav__link {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 1rem + 6vw, 3.5rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.75rem, 1rem + 9vw, 5rem);
+    font-weight: 800;
+    font-stretch: var(--largura-display);
+    line-height: 0.95;
     text-transform: uppercase;
     color: var(--bone);
+  }
+
+  .nav__link sup {
+    font-size: 0.9rem;
+    font-stretch: 100%;
+    color: var(--muted);
+    transform: translateY(0.6em);
   }
 
   .busca__campo {
@@ -281,6 +292,8 @@
   border: 1px solid var(--line-forte);
   border-radius: 999px;
   color: var(--bone);
+  font-size: 0.9375rem;
+  font-weight: 550;
   transition: background-color var(--t-micro), color var(--t-micro), border-color var(--t-micro);
 }
 
@@ -346,10 +359,14 @@
 
 .produto__numero {
   position: absolute;
-  bottom: 0.75rem;
-  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1;
   color: var(--bone);
-  mix-blend-mode: difference;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.5);
 }
 
 .badge {
@@ -357,10 +374,13 @@
   top: 0.75rem;
   left: 0.75rem;
   z-index: 1;
-  padding: 0.35rem 0.6rem;
+  padding: 0.3rem 0.55rem 0.35rem;
   background: var(--volt);
   color: var(--ink);
-  border-radius: var(--raio);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  font-stretch: 88%;
+  line-height: 1.1;
 }
 
 .badge--violeta {
@@ -392,10 +412,9 @@
 }
 
 .preco {
-  font-family: var(--font-mono);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .preco del {
@@ -446,15 +465,15 @@
 /* ---------- Marquee ---------- */
 .marquee {
   overflow: hidden;
-  border-block: 1px solid var(--line);
-  padding-block: 1rem;
-  color: var(--volt);
+  padding-block: 0.7rem 0.55rem;
+  background: var(--volt);
+  color: var(--ink);
 }
 
 .marquee__trilho {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .marquee:hover .marquee__trilho {
@@ -462,8 +481,32 @@
 }
 
 .marquee__item {
-  padding-right: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+  font-weight: 850;
+  font-stretch: 62%;
+  line-height: 1;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.marquee__item em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+}
+
+.marquee__item::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 @keyframes marquee {
@@ -486,7 +529,7 @@
 }
 
 .newsletter__titulo {
-  font-size: clamp(2rem, 1rem + 4.5vw, 5.5rem);
+  font-size: clamp(2.75rem, 1rem + 6.5vw, 7.5rem);
 }
 
 .form-linha {
@@ -537,7 +580,11 @@
 
 .footer__titulo {
   margin-bottom: 1rem;
-  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--volt);
 }
 
 .footer__lista {
@@ -555,10 +602,11 @@
 
 .footer__wordmark {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 20.5vw;
-  line-height: 0.78;
-  letter-spacing: -0.05em;
+  font-weight: 850;
+  font-stretch: 62%;
+  font-size: 31vw;
+  line-height: 0.76;
+  letter-spacing: -0.01em;
   text-align: center;
   text-transform: uppercase;
   color: var(--bone);
@@ -574,4 +622,5 @@
   padding-block: 1.25rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
+  font-size: var(--fs-meta);
 }

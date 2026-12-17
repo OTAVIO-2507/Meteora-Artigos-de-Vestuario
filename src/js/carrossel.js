@@ -17,7 +17,6 @@ export function iniciarCarrossel() {
   let pausadoPeloUsuario = menosMovimento.matches;
   let pausadoTemporario = false;
 
-  const doisDigitos = (n) => String(n).padStart(2, '0');
 
   function mostrar(indice) {
     atual = (indice + total) % total;
@@ -27,7 +26,7 @@ export function iniciarCarrossel() {
       slide.setAttribute('aria-hidden', String(!ativo));
     });
     legendas.forEach((legenda, i) => legenda.classList.toggle('is-ativo', i === atual));
-    if (contador) contador.textContent = `${doisDigitos(atual + 1)} / ${doisDigitos(total)}`;
+    if (contador) contador.textContent = `${atual + 1}/${total}`;
   }
 
   function agendar() {

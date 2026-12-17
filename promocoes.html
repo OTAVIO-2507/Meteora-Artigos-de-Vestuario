@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
-    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
@@ -19,8 +19,8 @@
     <main id="conteudo">
       <section class="hero-promo">
         <div class="wrap">
-          <p class="mono eyebrow">Outono · Tempo limitado</p>
-          <h1 class="hero-promo__titulo">Super <span>promoções</span></h1>
+          <p class="indice"><em>(03)</em> Outono, por tempo limitado</p>
+          <h1 class="hero-promo__titulo"><span>Super</span> <span class="serif">promoções</span></h1>
           <p class="lead" style="color:var(--bone)">Descontos imperdíveis em toda a loja, só por tempo limitado. Aproveite enquanto duram.</p>
           <div class="hero__cta">
             <a class="btn" href="#ofertas">Ver ofertas <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
@@ -33,21 +33,21 @@
           <h2 id="beneficios-titulo" class="sr-only">Benefícios da promoção</h2>
           <ul class="tickets" role="list">
             <li class="ticket">
-              <p class="mono">01 · Cupom</p>
+              <p class="indice"><em>01</em> Cupom</p>
               <h3>30% em todo o site</h3>
               <p>Use o código abaixo no fechamento da compra.</p>
-              <button class="cupom mono" type="button" data-cupom="OUTONO30">
+              <button class="cupom" type="button" data-cupom="OUTONO30">
                 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg><span data-cupom-rotulo>OUTONO30</span><span class="sr-only"> (copiar código)</span>
               </button>
               <p class="sr-only" data-cupom-status role="status" aria-live="polite"></p>
             </li>
             <li class="ticket ticket--violeta">
-              <p class="mono">02 · Só hoje</p>
+              <p class="indice"><em>02</em> Só hoje</p>
               <h3>Compre 1, leve 2</h3>
               <p>Compre qualquer camiseta e ganhe outra de igual valor.</p>
             </li>
             <li class="ticket">
-              <p class="mono">03 · Entrega</p>
+              <p class="indice"><em>03</em> Entrega</p>
               <h3>Frete grátis</h3>
               <p>Em compras acima de R$ 200, o frete é por nossa conta.</p>
             </li>
@@ -58,19 +58,19 @@
       <section class="secao regua" id="ofertas" aria-labelledby="ofertas-titulo" style="padding-top:0">
         <div class="wrap">
           <div class="titulo-secao">
-            <p class="mono eyebrow">Selecionados</p>
-            <h2 id="ofertas-titulo">Ofertas imperdíveis</h2>
+            <p class="indice"><em>(★)</em> Selecionados</p>
+            <h2 id="ofertas-titulo">Ofertas <span class="serif">imperdíveis</span></h2>
             <p class="lead">Descontos exclusivos nesta semana. A sua chance de economizar em produtos selecionados.</p>
           </div>
           <div class="grid ofertas">
           <article class="produto" data-produto="camiseta">
             <div class="produto__midia">
-              <span class="badge badge--violeta mono">Promoção</span>
+              <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/camiseta.avif">
                 <img src="/src/assets/img/produtos/camiseta.webp" width="350" height="422" alt="Modelo de touca preta vestindo camiseta mostarda, encostado numa parede de concreto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">01/04</span>
+              <span class="produto__numero" aria-hidden="true">Nº 01</span>
             </div>
             <div class="produto__topo">
               <h3>Camiseta Conforto Neon</h3>
@@ -82,17 +82,17 @@
             <p class="produto__desc">Tons vibrantes e 100% algodão para estilo e conforto no seu dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 69,99</del><span class="sr-only"> por </span><ins>R$ 49,99</ins></p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-camiseta">Ver mais<span class="sr-only">: Camiseta Conforto Neon</span></a>
+              <a class="link" href="novidades.html#p-camiseta">Ver mais<span class="sr-only">: Camiseta Conforto Neon</span></a>
             </div>
           </article>
           <article class="produto" data-produto="calca">
             <div class="produto__midia">
-              <span class="badge badge--violeta mono">Promoção</span>
+              <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/calca.avif">
                 <img src="/src/assets/img/produtos/calca.webp" width="350" height="422" alt="Modelo com calça wide leg bege clara e camisa marrom, num campo aberto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">02/04</span>
+              <span class="produto__numero" aria-hidden="true">Nº 02</span>
             </div>
             <div class="produto__topo">
               <h3>Calça Wide Leg Linho</h3>
@@ -104,17 +104,17 @@
             <p class="produto__desc">Caimento perfeito, do casual ao elegante. Ideal para qualquer ocasião.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 179,99</del><span class="sr-only"> por </span><ins>R$ 149,99</ins></p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-calca">Ver mais<span class="sr-only">: Calça Wide Leg Linho</span></a>
+              <a class="link" href="novidades.html#p-calca">Ver mais<span class="sr-only">: Calça Wide Leg Linho</span></a>
             </div>
           </article>
           <article class="produto" data-produto="tenis">
             <div class="produto__midia">
-              <span class="badge badge--violeta mono">Promoção</span>
+              <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/tenis.avif">
                 <img src="/src/assets/img/produtos/tenis.webp" width="350" height="422" alt="Tênis branco de solado grosso, usado com meias brancas, sobre piso molhado." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">03/04</span>
+              <span class="produto__numero" aria-hidden="true">Nº 03</span>
             </div>
             <div class="produto__topo">
               <h3>Tênis Chunky V2</h3>
@@ -126,17 +126,17 @@
             <p class="produto__desc">Conforto extremo e design moderno para o seu dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 249,99</del><span class="sr-only"> por </span><ins>R$ 179,99</ins></p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-tenis">Ver mais<span class="sr-only">: Tênis Chunky V2</span></a>
+              <a class="link" href="novidades.html#p-tenis">Ver mais<span class="sr-only">: Tênis Chunky V2</span></a>
             </div>
           </article>
           <article class="produto" data-produto="oculos">
             <div class="produto__midia">
-              <span class="badge badge--violeta mono">Promoção</span>
+              <span class="badge badge--violeta">Promoção</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/oculos.avif">
                 <img src="/src/assets/img/produtos/oculos.webp" width="350" height="422" alt="Modelo de cabelo platinado usando óculos redondos de armação fina e camiseta branca." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">04/04</span>
+              <span class="produto__numero" aria-hidden="true">Nº 04</span>
             </div>
             <div class="produto__topo">
               <h3>Óculos Redondo Grafite</h3>
@@ -148,7 +148,7 @@
             <p class="produto__desc">Armação metálica minimalista com lente premium.</p>
             <div class="produto__rodape">
               <p class="preco"><span class="sr-only">De </span><del>R$ 119,99</del><span class="sr-only"> por </span><ins>R$ 99,99</ins></p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-oculos">Ver mais<span class="sr-only">: Óculos Redondo Grafite</span></a>
+              <a class="link" href="novidades.html#p-oculos">Ver mais<span class="sr-only">: Óculos Redondo Grafite</span></a>
             </div>
           </article>
           </div>
@@ -158,16 +158,16 @@
       <section class="secao" aria-labelledby="newsletter-titulo">
         <div class="wrap newsletter">
           <div>
-            <p class="mono eyebrow">Lista VIP</p>
-            <h2 id="newsletter-titulo" class="newsletter__titulo">Assine e ganhe <span class="destaque">10% OFF</span></h2>
+            <p class="indice"><em>(★)</em> Lista VIP</p>
+            <h2 id="newsletter-titulo" class="newsletter__titulo">Assine e ganhe <span class="serif destaque">10% off</span></h2>
           </div>
           <div>
             <p class="lead">Receba as últimas promoções e descontos exclusivos direto no seu e-mail.</p>
             <form class="form-linha" data-newsletter data-mensagem="Obrigado por assinar! As promoções do mês já estão no seu e-mail." style="margin-top:1.5rem">
               <label class="sr-only" for="email-newsletter">Seu e-mail</label>
               <input class="campo-texto" id="email-newsletter" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
-              <button class="btn" type="submit">Receber promoções</button>
-              <p class="form-feedback mono" data-feedback role="status" aria-live="polite"></p>
+              <button class="btn" type="submit">Receber promoções <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+              <p class="form-feedback meta" data-feedback role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>

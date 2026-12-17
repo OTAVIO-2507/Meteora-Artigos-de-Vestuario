@@ -1,11 +1,14 @@
-/* Tipografia. */
+/* Tipografia.
+   Títulos: Archivo condensado e pesado, em caixa alta, como cartaz.
+   Destaques: uma ou duas palavras em Instrument Serif itálica, em caixa baixa. */
 h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-stretch: var(--largura-display);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -16,38 +19,58 @@ h2 {
 
 h3 {
   font-size: var(--fs-h3);
+  font-weight: 650;
+  font-stretch: 88%;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 p {
   text-wrap: pretty;
 }
 
-.mono {
-  font-family: var(--font-mono);
-  font-size: var(--fs-mono);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+/* Palavra em itálico editorial dentro de um título. */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: -0.02em;
 }
 
-.eyebrow {
+h1 .serif,
+h2 .serif {
+  font-size: 1.08em;
+  line-height: 0.8;
+}
+
+/* Texto miúdo de apoio: preço, contagem, etiquetas. Sem caixa alta forçada. */
+.meta {
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Índice de seção: "(01) Categorias". */
+.indice {
   display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: var(--fs-small);
+  font-weight: 500;
+}
+
+.indice em {
+  font-family: var(--font-serif);
+  font-size: 1.35em;
+  font-style: italic;
+  font-weight: 400;
   color: var(--volt);
 }
 
-.eyebrow::before {
-  content: "";
-  width: 2.5rem;
-  height: 1px;
-  background: currentColor;
-}
-
-.secao--bone .eyebrow {
-  color: var(--ink);
+.secao--bone .indice em {
+  color: var(--violet);
 }
 
 .lead {
@@ -67,4 +90,20 @@ p {
   display: grid;
   gap: 1.25rem;
   margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+}
+
+@media (min-width: 64em) {
+  .titulo-secao {
+    grid-template-columns: 1fr minmax(0, 26rem);
+    align-items: end;
+    column-gap: var(--gutter);
+  }
+
+  .titulo-secao .indice {
+    grid-column: 1 / -1;
+  }
+
+  .titulo-secao .lead {
+    padding-bottom: 0.4rem;
+  }
 }

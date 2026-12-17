@@ -8,8 +8,8 @@
     <meta name="theme-color" content="#0b0b0d">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
-    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <script type="module" src="/src/js/main.js"></script>
   </head>
   <body>
@@ -52,35 +52,37 @@
         </div>
         <div class="hero__conteudo">
           <div class="wrap">
-            <h1 class="hero__titulo"><span>Impacto</span> <span class="destaque">atemporal</span></h1>
-            <div class="hero__legendas mono" aria-hidden="true">
-              <p class="hero__legenda is-ativo" data-legenda>Drop 07 — Atemporal</p>
-              <p class="hero__legenda" data-legenda>Estilo e qualidade para durar.</p>
-              <p class="hero__legenda" data-legenda>Alto impacto visual, baixo impacto ambiental.</p>
-            </div>
-            <div class="hero__cta">
-              <a class="btn" href="novidades.html">Ver o drop <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
-              <a class="btn btn--contorno" href="promocoes.html">Promoções</a>
+            <h1 class="hero__titulo"><span>Impacto</span> <span class="serif">atemporal</span></h1>
+            <div class="hero__rodape">
+              <div class="hero__legendas" aria-hidden="true">
+                <p class="hero__legenda is-ativo" data-legenda><strong>Drop 07</strong>Peças pensadas para atravessar estações.</p>
+                <p class="hero__legenda" data-legenda><strong>Atemporal</strong>Estilo e qualidade para durar.</p>
+                <p class="hero__legenda" data-legenda><strong>Impacto</strong>Alto impacto visual, baixo impacto ambiental.</p>
+              </div>
+              <div class="hero__controles">
+                <button class="hero__controle" type="button" data-anterior aria-label="Slide anterior"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg></button>
+                <p class="hero__contador" data-contador aria-hidden="true">1/3</p>
+                <button class="hero__controle" type="button" data-proximo aria-label="Próximo slide"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+                <button class="hero__controle" type="button" data-pausa aria-pressed="false" aria-label="Pausar troca automática"><svg class="icone icone--pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14"/><path d="M15 5v14"/></svg><svg class="icone icone--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5v13L18.5 12z"/></svg></button>
+              </div>
+              <div class="hero__cta">
+                <a class="link" href="promocoes.html">Promoções da semana</a>
+                <a class="btn" href="novidades.html">Ver o drop 07 <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="hero__controles">
-          <button class="hero__controle" type="button" data-anterior aria-label="Slide anterior"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg></button>
-          <p class="hero__contador mono" data-contador aria-hidden="true">01 / 03</p>
-          <button class="hero__controle" type="button" data-proximo aria-label="Próximo slide"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
-          <button class="hero__controle" type="button" data-pausa aria-pressed="false" aria-label="Pausar troca automática"><svg class="icone icone--pausa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14"/><path d="M15 5v14"/></svg><svg class="icone icone--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5.5v13L18.5 12z"/></svg></button>
         </div>
       </section>
 
       <div class="marquee" aria-hidden="true">
-        <div class="marquee__trilho"><span class="marquee__item mono">Drop 07 ·</span><span class="marquee__item mono">Atemporal ·</span><span class="marquee__item mono">Frete grátis acima de R$ 200 ·</span><span class="marquee__item mono">5% OFF no Pix ·</span><span class="marquee__item mono">Troca grátis em 30 dias ·</span><span class="marquee__item mono">Drop 07 ·</span><span class="marquee__item mono">Atemporal ·</span><span class="marquee__item mono">Frete grátis acima de R$ 200 ·</span><span class="marquee__item mono">5% OFF no Pix ·</span><span class="marquee__item mono">Troca grátis em 30 dias ·</span></div>
+        <div class="marquee__trilho"><span class="marquee__item">Drop 07 <em>atemporal</em></span><span class="marquee__item">Frete grátis acima de R$ 200</span><span class="marquee__item">5% off no Pix</span><span class="marquee__item">Troca grátis em 30 dias</span><span class="marquee__item">Drop 07 <em>atemporal</em></span><span class="marquee__item">Frete grátis acima de R$ 200</span><span class="marquee__item">5% off no Pix</span><span class="marquee__item">Troca grátis em 30 dias</span></div>
       </div>
 
       <section class="secao" aria-labelledby="artigos-titulo">
         <div class="wrap">
           <div class="titulo-secao">
-            <p class="mono eyebrow">Categorias</p>
-            <h2 id="artigos-titulo">Nossos artigos</h2>
+            <p class="indice"><em>(01)</em> Categorias</p>
+            <h2 id="artigos-titulo">Nossos <span class="serif">artigos</span></h2>
             <p class="lead">Os mais desejados do momento estão aqui. Não perca os produtos que são tendência e esgotam rápido.</p>
           </div>
           <ul class="categorias" role="list">
@@ -157,19 +159,19 @@
       <section class="secao regua" aria-labelledby="bombando-titulo">
         <div class="wrap">
           <div class="titulo-secao">
-            <p class="mono eyebrow">Mais desejados</p>
-            <h2 id="bombando-titulo">Produtos que estão bombando</h2>
+            <p class="indice"><em>(02)</em> Mais desejados</p>
+            <h2 id="bombando-titulo">Produtos que estão <span class="serif">bombando</span></h2>
             <p class="lead">Os drops mais quentes. Produtos mais desejados esgotam rápido: garanta já o seu.</p>
           </div>
           <div class="grid bombando">
           <article class="produto" data-produto="camiseta">
             <div class="produto__midia">
-              <span class="badge mono">Novo</span>
+              <span class="badge">Novo</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/camiseta.avif">
                 <img src="/src/assets/img/produtos/camiseta.webp" width="350" height="422" alt="Modelo de touca preta vestindo camiseta mostarda, encostado numa parede de concreto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">01/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 01</span>
             </div>
             <div class="produto__topo">
               <h3>Camiseta Conforto Neon</h3>
@@ -181,17 +183,17 @@
             <p class="produto__desc">Algodão 100% e tons vibrantes que destacam qualquer composição.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 69,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-camiseta">Ver mais<span class="sr-only">: Camiseta Conforto Neon</span></a>
+              <a class="link" href="novidades.html#p-camiseta">Ver mais<span class="sr-only">: Camiseta Conforto Neon</span></a>
             </div>
           </article>
           <article class="produto" data-produto="calca">
             <div class="produto__midia">
-              <span class="badge mono">Drop</span>
+              <span class="badge">Drop</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/calca.avif">
                 <img src="/src/assets/img/produtos/calca.webp" width="350" height="422" alt="Modelo com calça wide leg bege clara e camisa marrom, num campo aberto." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">02/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 02</span>
             </div>
             <div class="produto__topo">
               <h3>Calça Wide Leg Linho</h3>
@@ -203,17 +205,17 @@
             <p class="produto__desc">Caimento impecável e versátil do casual ao elegante.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 179,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-calca">Ver mais<span class="sr-only">: Calça Wide Leg Linho</span></a>
+              <a class="link" href="novidades.html#p-calca">Ver mais<span class="sr-only">: Calça Wide Leg Linho</span></a>
             </div>
           </article>
           <article class="produto" data-produto="tenis">
             <div class="produto__midia">
-              <span class="badge mono">Hype</span>
+              <span class="badge">Hype</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/tenis.avif">
                 <img src="/src/assets/img/produtos/tenis.webp" width="350" height="422" alt="Tênis branco de solado grosso, usado com meias brancas, sobre piso molhado." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">03/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 03</span>
             </div>
             <div class="produto__topo">
               <h3>Tênis Chunky V2</h3>
@@ -225,17 +227,17 @@
             <p class="produto__desc">Solado robusto e conforto extremo para o dia a dia.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 249,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-tenis">Ver mais<span class="sr-only">: Tênis Chunky V2</span></a>
+              <a class="link" href="novidades.html#p-tenis">Ver mais<span class="sr-only">: Tênis Chunky V2</span></a>
             </div>
           </article>
           <article class="produto" data-produto="oculos">
             <div class="produto__midia">
-              <span class="badge mono">Exclusivo</span>
+              <span class="badge">Exclusivo</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/oculos.avif">
                 <img src="/src/assets/img/produtos/oculos.webp" width="350" height="422" alt="Modelo de cabelo platinado usando óculos redondos de armação fina e camiseta branca." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">04/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 04</span>
             </div>
             <div class="produto__topo">
               <h3>Óculos Redondo Grafite</h3>
@@ -247,17 +249,17 @@
             <p class="produto__desc">Armação metálica minimalista com lente premium.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 119,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-oculos">Ver mais<span class="sr-only">: Óculos Redondo Grafite</span></a>
+              <a class="link" href="novidades.html#p-oculos">Ver mais<span class="sr-only">: Óculos Redondo Grafite</span></a>
             </div>
           </article>
           <article class="produto" data-produto="bolsa">
             <div class="produto__midia">
-              <span class="badge mono">Premium</span>
+              <span class="badge">Premium</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/bolsa.avif">
                 <img src="/src/assets/img/produtos/bolsa.webp" width="350" height="422" alt="Pessoa de casaco bege e calça preta segurando uma bolsa de couro caramelo." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">05/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 05</span>
             </div>
             <div class="produto__topo">
               <h3>Bolsa Coringa Camel</h3>
@@ -269,17 +271,17 @@
             <p class="produto__desc">Couro sintético de alta duração para te acompanhar sempre.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 119,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-bolsa">Ver mais<span class="sr-only">: Bolsa Coringa Camel</span></a>
+              <a class="link" href="novidades.html#p-bolsa">Ver mais<span class="sr-only">: Bolsa Coringa Camel</span></a>
             </div>
           </article>
           <article class="produto" data-produto="jaqueta">
             <div class="produto__midia">
-              <span class="badge mono">Color Pop</span>
+              <span class="badge">Color Pop</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/jaqueta-vintage.avif">
                 <img src="/src/assets/img/produtos/jaqueta-vintage.webp" width="473" height="591" alt="Modelo de óculos e coque com jaqueta jeans clara, sentada no chão segurando uma câmera." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">06/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 06</span>
             </div>
             <div class="produto__topo">
               <h3>Jaqueta Vintage</h3>
@@ -291,17 +293,17 @@
             <p class="produto__desc">Jaqueta vintage, aconchegante para qualquer ocasião.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 89,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-jaqueta">Ver mais<span class="sr-only">: Jaqueta Vintage</span></a>
+              <a class="link" href="novidades.html#p-jaqueta">Ver mais<span class="sr-only">: Jaqueta Vintage</span></a>
             </div>
           </article>
           <article class="produto" data-produto="casaco">
             <div class="produto__midia">
-              <span class="badge mono">Kit inverno</span>
+              <span class="badge">Kit inverno</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/casaco-inverno.avif">
                 <img src="/src/assets/img/produtos/casaco-inverno.webp" width="564" height="705" alt="Modelo de óculos escuros e touca com casaco marrom de gola de pelúcia, sentado num banco." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">07/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 07</span>
             </div>
             <div class="produto__topo">
               <h3>Casaco de Inverno</h3>
@@ -313,17 +315,17 @@
             <p class="produto__desc">Casaco de inverno + touca e óculos, estilo e conforto para o frio.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 359,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-casaco">Ver mais<span class="sr-only">: Casaco de Inverno</span></a>
+              <a class="link" href="novidades.html#p-casaco">Ver mais<span class="sr-only">: Casaco de Inverno</span></a>
             </div>
           </article>
           <article class="produto" data-produto="regata">
             <div class="produto__midia">
-              <span class="badge mono">Lançamento</span>
+              <span class="badge">Lançamento</span>
               <picture>
                 <source type="image/avif" srcset="/src/assets/img/produtos/regata-old.avif">
                 <img src="/src/assets/img/produtos/regata-old.webp" width="417" height="626" alt="Modelo com regata branca, camisa aberta por cima e short caramelo." loading="lazy" decoding="async">
               </picture>
-              <span class="produto__numero mono" aria-hidden="true">08/08</span>
+              <span class="produto__numero" aria-hidden="true">Nº 08</span>
             </div>
             <div class="produto__topo">
               <h3>Regata Old</h3>
@@ -335,7 +337,7 @@
             <p class="produto__desc">Regata leve e confortável, ideal para dias quentes com estilo.</p>
             <div class="produto__rodape">
               <p class="preco">R$ 49,99</p>
-              <a class="btn btn--sm btn--contorno" href="novidades.html#p-regata">Ver mais<span class="sr-only">: Regata Old</span></a>
+              <a class="link" href="novidades.html#p-regata">Ver mais<span class="sr-only">: Regata Old</span></a>
             </div>
           </article>
           </div>
@@ -345,22 +347,22 @@
       <section class="secao secao--bone" aria-labelledby="facilidades-titulo">
         <div class="wrap">
           <div class="titulo-secao">
-            <p class="mono eyebrow">Por que Meteora</p>
-            <h2 id="facilidades-titulo">Conheça nossas facilidades</h2>
+            <p class="indice"><em>(03)</em> Por que Meteora</p>
+            <h2 id="facilidades-titulo">Conheça nossas <span class="serif">facilidades</span></h2>
           </div>
           <ul class="facilidades" role="list">
             <li class="facilidade">
-              <span class="facilidade__numero mono">01</span>
+              <span class="facilidade__numero">01</span>
               <h3>Pague pelo Pix</h3>
               <p>Ganhe 5% OFF em pagamentos via Pix.</p>
             </li>
             <li class="facilidade">
-              <span class="facilidade__numero mono">02</span>
+              <span class="facilidade__numero">02</span>
               <h3>Troca grátis</h3>
               <p>Fique livre para trocar em até 30 dias.</p>
             </li>
             <li class="facilidade">
-              <span class="facilidade__numero mono">03</span>
+              <span class="facilidade__numero">03</span>
               <h3>Sustentabilidade</h3>
               <p>Moda responsável, que respeita o meio ambiente.</p>
             </li>
@@ -371,16 +373,16 @@
       <section class="secao" aria-labelledby="newsletter-titulo">
         <div class="wrap newsletter">
           <div>
-            <p class="mono eyebrow">Lista VIP</p>
-            <h2 id="newsletter-titulo" class="newsletter__titulo">Ganhe <span class="destaque">10% OFF</span> na primeira compra</h2>
+            <p class="indice"><em>(★)</em> Lista VIP</p>
+            <h2 id="newsletter-titulo" class="newsletter__titulo">Ganhe 10% off na <span class="serif destaque">primeira</span> compra</h2>
           </div>
           <div>
             <p class="lead">Cadastre-se e receba novidades, promoções exclusivas e drops antecipados.</p>
             <form class="form-linha" data-newsletter data-mensagem="Cadastro feito! Seu cupom de 10% chega no seu e-mail." style="margin-top:1.5rem">
               <label class="sr-only" for="email-newsletter">Seu e-mail</label>
               <input class="campo-texto" id="email-newsletter" name="email" type="email" placeholder="seu@email.com" autocomplete="email" required>
-              <button class="btn" type="submit">Cadastrar</button>
-              <p class="form-feedback mono" data-feedback role="status" aria-live="polite"></p>
+              <button class="btn" type="submit">Cadastrar <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></button>
+              <p class="form-feedback meta" data-feedback role="status" aria-live="polite"></p>
             </form>
           </div>
         </div>
