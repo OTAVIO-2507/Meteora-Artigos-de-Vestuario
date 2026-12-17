@@ -207,7 +207,7 @@ export async function iniciarHeroGL() {
     // Se uma troca estava no meio, parte do que está na tela agora.
     estado.a = estado.progresso > 0.5 ? estado.b : estado.a;
     estado.b = novo;
-    gsap.fromTo(estado, { progresso: 0 }, { progresso: 1, duration: 1.6, ease: 'power2.inOut', overwrite: true, onComplete: () => {
+    gsap.fromTo(estado, { progresso: 0 }, { progresso: 1, duration: 0.85, ease: 'power2.inOut', overwrite: true, onComplete: () => {
       estado.a = estado.b;
       estado.progresso = 0;
     } });

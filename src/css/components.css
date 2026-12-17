@@ -1196,3 +1196,18 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+
+/* Celulares estreitos (360px): logo e ações cabem numa linha só. */
+@media (max-width: 24em) {
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .header__acoes {
+    gap: 0;
+  }
+
+  .acao {
+    padding-inline: 0.35rem;
+  }
+}
