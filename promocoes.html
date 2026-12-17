@@ -2,6 +2,19 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8">
+    <script>
+      // Depois de um deploy, uma página guardada em cache pode apontar para um
+      // CSS/JS que já não existe (os nomes mudam a cada build). Recarrega uma vez.
+      addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || (t.tagName !== 'LINK' && t.tagName !== 'SCRIPT')) return;
+        try {
+          if (sessionStorage.getItem('meteora:recarregou')) return;
+          sessionStorage.setItem('meteora:recarregou', '1');
+        } catch (_) { return; }
+        location.reload();
+      }, true);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Promoções de outono · Meteora</title>
     <meta name="description" content="Super promoções de outono da Meteora: 30% OFF com o cupom OUTONO30, compre 1 leve 2 em camisetas e frete grátis acima de R$ 200.">

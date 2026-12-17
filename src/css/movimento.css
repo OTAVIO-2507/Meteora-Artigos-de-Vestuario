@@ -21,9 +21,11 @@ html.lenis {
   margin-block: -0.2em -0.25em;
 }
 
-/* O wordmark do rodapé não pode quebrar quando vira letras separadas. */
+/* O wordmark do rodapé não pode quebrar quando vira letras separadas.
+   As letras são altas e sobem por cima dos links: ele não recebe cliques. */
 .footer__wordmark {
   white-space: nowrap;
+  pointer-events: none;
 }
 
 /* Header some ao descer e volta ao subir. */
