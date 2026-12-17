@@ -5,6 +5,9 @@ import { iniciarCarrossel } from './carrossel.js';
 import { iniciarFiltros } from './filtros.js';
 import { iniciarFormularios } from './formularios.js';
 import { iniciarCupons } from './cupons.js';
+import { iniciarSacola } from './sacola.js';
+import { iniciarBusca } from './busca.js';
+import { iniciarRelogio } from './relogio.js';
 
 // Cada módulo verifica se os elementos dele existem na página antes de agir,
 // então o mesmo script serve para todas as páginas sem gerar erros.
@@ -14,3 +17,6 @@ iniciarCarrossel();
 iniciarFiltros();
 iniciarFormularios();
 iniciarCupons();
+iniciarSacola();
+iniciarBusca();
+iniciarRelogio();

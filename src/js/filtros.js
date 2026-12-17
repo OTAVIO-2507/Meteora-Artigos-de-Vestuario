@@ -1,3 +1,5 @@
+import { lerFavoritos } from './likes.js';
+
 // Filtro por categoria + busca + ordenação, lendo os data-attributes dos cards.
 // Filtro e ordenação se compõem: a ordenação só reordena os itens visíveis.
 const ROTULOS = { 1: 'peça', n: 'peças' };
@@ -20,11 +22,13 @@ export function iniciarFiltros() {
   const vazio = document.querySelector('[data-vazio]');
   const avisoBusca = document.querySelector('[data-busca-ativa]');
   const termoBusca = document.querySelector('[data-busca-termo]');
-  const campoBusca = document.querySelector('.busca__campo');
+  const campoBusca = document.getElementById('busca-campo');
+  const avisoFavoritos = document.querySelector('[data-favoritos-ativo]');
 
   const params = new URLSearchParams(window.location.search);
   let filtro = '*';
   let busca = (params.get('q') ?? '').trim();
+  const soFavoritos = params.has('favoritos');
 
   const categoriaUrl = params.get('categoria');
   if (categoriaUrl && [...chips].some((c) => c.dataset.filter === categoriaUrl)) {
@@ -33,12 +37,14 @@ export function iniciarFiltros() {
 
   function aplicar() {
     const termo = normalizar(busca);
+    const favoritos = soFavoritos ? lerFavoritos() : null;
     let visiveis = 0;
 
     items.forEach((it) => {
       const bateCategoria = filtro === '*' || it.dataset.cat === filtro;
       const bateBusca = !termo || normalizar(it.textContent).includes(termo);
-      const show = bateCategoria && bateBusca;
+      const bateFavorito = !soFavoritos || favoritos.has(it.dataset.produto);
+      const show = bateCategoria && bateBusca && bateFavorito;
       it.hidden = !show;
       if (show) visiveis += 1;
     });
@@ -48,6 +54,7 @@ export function iniciarFiltros() {
     if (contagem) contagem.textContent = `${visiveis} ${visiveis === 1 ? ROTULOS[1] : ROTULOS.n}`;
     if (vazio) vazio.hidden = visiveis > 0;
     if (avisoBusca) avisoBusca.hidden = !busca;
+    if (avisoFavoritos) avisoFavoritos.hidden = !soFavoritos;
     if (termoBusca) termoBusca.textContent = busca;
     if (campoBusca && busca) campoBusca.value = busca;
 
